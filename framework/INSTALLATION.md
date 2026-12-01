@@ -2,10 +2,10 @@
 
 ## 1. Check the distribution
 
-Unzip into a new directory. Do not execute an arbitrary ZIP or overwrite a live project. Read `THIRD-PARTY.md`, `VALIDATION.md` and the individual skill instructions. From the unpacked root, with Python 3.10+:
+Unzip into a new directory. Do not execute an arbitrary ZIP or overwrite a live project. Read `THIRD-PARTY.md`, `VALIDATION.md` and the individual skill instructions. From the repository or ZIP extraction root (the directory containing `GETTING-STARTED.md` and `framework/`), with Python 3.10+:
 
 ```text
-python scripts/verify_distribution.py
+python -B framework/scripts/verify_distribution.py
 ```
 
 A file inventory/hash PASS checks the supplied bytes only. It is not a trust signature or model-behavior certification. Use your own execution policy, access and account. Keep the original ZIP as a versioned backup.
@@ -17,16 +17,16 @@ If your account/workspace offers Skills, open Plugins > Skills > Add > Upload fr
 Generate individual `skill.zip` archives outside the source folder:
 
 ```text
-python scripts/package_skills.py --out ../individual-skill-zips --skill software-build-core --skill implementation-contract-compiler --skill software-build-controller --skill software-test-architect --skill software-release-gatekeeper
+python -B framework/scripts/package_skills.py --out ../individual-skill-zips --skill software-build-core --skill implementation-contract-compiler --skill software-build-controller --skill software-test-architect --skill software-release-gatekeeper
 ```
 
 Omit `--skill` to package all 21 skills. Archives contain manifested skill files only. Restore the exact P1 engine after extracting its skill into a local installation. Use the appropriate specialist skills as needed; you may generate/upload the rest at once as separate files. The packager creates one folder per skill, each containing `skill.zip`. It does not install or upload anything. If a client rejects a large or executable-containing skill, use an authorized local coding environment or the manual mode; do not pretend the tool is available.
 
-Upload the root workflow and routing docs to the project/session if the agent cannot read them otherwise. Use the bootstrap prompt in START-HERE.md. Connect your own GitHub and optional tools via approved account settings. Installed skills alone do not grant filesystem, CI or MCP access.
+Make the `framework/ENGINEERING-WORKFLOW.md`, `framework/SKILL-ROUTING.md` and supporting docs accessible to the project/session if the agent cannot read them otherwise. Use the bootstrap instructions in `framework/START-HERE.md` or `SEED-PROMPT.md`. Connect your own GitHub and optional tools via approved account settings. Installed skills alone do not grant filesystem, CI or MCP access.
 
 ## 3. Codex native mode
 
-In a clean authorized project, copy the desired whole skill folders into `.agents/skills/` (or your chosen user skill directory). Do not copy only their SKILL.md; references, tests, scripts and assets matter. Avoid committing large native runtime folders to a product repo unless explicitly intended. Merge the root `AGENTS.md` template into your existing repository-specific `AGENTS.md`; preserve stronger project constraints and point to the framework docs or installed skills. Open a new Codex session in that project, confirm the intended skills are visible, and give the bootstrap prompt. Set repo-specific build/test commands and supported platforms in the existing project documentation.
+In a clean authorized project, copy the desired whole skill folders into `.agents/skills/` (or your chosen user skill directory). Do not copy only their SKILL.md; references, tests, scripts and assets matter. Avoid committing large native runtime folders to a product repo unless explicitly intended. Merge `framework/AGENTS.md` (the portable template, not this repository's top-level `AGENTS.md`) into your existing repository-specific `AGENTS.md`; preserve stronger project constraints and point to the framework docs or installed skills. Open a new Codex session in that project, confirm the intended skills are visible, and give the bootstrap prompt. Set repo-specific build/test commands and supported platforms in the existing project documentation.
 
 Suggested minimal set: Build Core, Build Controller, Implementation Contract Compiler, Test Architect, Release Gatekeeper. Add Release Publisher for release tasks and other specialists as required. To install all source folders, review tool size/license/runtime requirements first.
 

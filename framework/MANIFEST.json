@@ -179,8 +179,8 @@
     },
     {
       "path": "INSTALLATION.md",
-      "size": 5268,
-      "sha256": "f857d6deb7a23e0a404ce025eae48402d06e392db3494905e93f2d69aa1c82d3"
+      "size": 5542,
+      "sha256": "c62ee08d1b1d698b5111a5c2edb81fac00b1480a03eaa93a93ce41189a5ed4c0"
     },
     {
       "path": "integrations/ENVIRONMENT-PROFILE.md",
@@ -7164,8 +7164,8 @@
     },
     {
       "path": "VALIDATION.md",
-      "size": 3246,
-      "sha256": "a77cae454da1a1ca27de765ca06a350f29a4532c58111c132260eb319ce05fb5"
+      "size": 3371,
+      "sha256": "d9f0cd0135e5d264b86799941839dc640e4ec9b7c029b5a0972e1ea7df60febc"
     }
   ],
   "optional_local_files": [
