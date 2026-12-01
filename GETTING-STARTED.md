@@ -6,7 +6,7 @@ Clone this repository or download the versioned framework ZIP from its Releases 
 
 ```sh
 git clone https://github.com/AnyStackArchitect/anystack-engineering-framework-public.git
-cd anystack-engineering-framework
+cd anystack-engineering-framework-public
 python -B framework/scripts/verify_distribution.py
 ```
 

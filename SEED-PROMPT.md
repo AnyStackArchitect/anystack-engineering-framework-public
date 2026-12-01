@@ -3,7 +3,7 @@
 Copy the entire block below into a new ChatGPT, Codex or other coding-agent planning session. The agent must be able to read the framework checkout or the corresponding installed skills and supplied files. A URL alone does not establish access to a private repository.
 
 ```text
-Use the AnyStack Software Engineering Framework v1.0.0 as the engineering workflow for my project.
+Use the AnyStack Software Engineering Framework v1.0.1 as the engineering workflow for my project.
 
 First, locate the framework checkout or installed skill library I have authorized. Read framework/START-HERE.md, framework/ENGINEERING-WORKFLOW.md, framework/SKILL-ROUTING.md, framework/TOOL-REGISTRY.md and framework/AGENTS.md from that checkout (or the equivalent supplied files). Load the relevant full skill instructions and their referenced resources as needed. Do not assume access to files, tools or external services that are not actually available. If access is missing, identify the missing prerequisite and continue only where evidence permits.
 
