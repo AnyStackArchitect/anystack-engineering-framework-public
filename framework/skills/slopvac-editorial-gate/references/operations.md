@@ -30,7 +30,7 @@ python3.13 scripts/run_gate.py --profile relaxed --report-dir /mnt/data/social-c
 python3.13 scripts/run_gate.py --profile normal --mode code-comments --report-dir /mnt/data/comments-check /repo/src
 ```
 
-For extracted ZIPs, use the canonical Markdown source once, not generated Ghost HTML or stale copies of the same article. For DOCX/PDF first extract text to Markdown with a clear extraction record. Do not treat exported line numbers as DOCX/PDF page numbers. For TOML, the full runtime only considers relevant comments.
+For extracted ZIPs, scan the canonical text source once, not generated copies or stale duplicates of the same content. For DOCX/PDF first extract text to Markdown with a clear extraction record. Do not treat exported line numbers as DOCX/PDF page numbers. For TOML, the full runtime only considers relevant comments.
 
 If a reviewed `slopvac.toml` exists, include `--config /path/to/slopvac.toml`. Do not run `slopvac init` or `--fix` on original content. To inspect a rule use bundled source YAML or the pinned CLI in a controlled shell.
 
@@ -53,9 +53,9 @@ python3.13 -m unittest discover -s tests -v
 
 The suite includes the original stubbed launcher contract and separate *real* offline engine acceptance: a known-bad AI-residue fixture triggers `ai-residue.chat-leakage`; an innocuous backup sentence passes configured mandatory checks; inputs remain immutable; offline assets tampering fails before lint. The acceptance tests do not publish articles or make a production release claim. Run the actual uploaded article through the wrapper before calling the environment provisioned.
 
-## AnyStackArchitect integration contract
+## Integration boundaries
 
-The publishing workflow must call this skill **after draft and voice verification, before first independent review and Ghost assembly**. Record SlopVac results and triage decisions outside the release ZIP unless its package contract explicitly includes them. No silent rule suppressions; if the tool cannot execute in this environment, mark this new editorial gate blocked instead of silently substituting a manual cleanup. The publisher's existing claim, technical-example, source/link, graphics, rights, consistency, disclosure, and independent-review gates remain in force. Installing this skill does not rewrite the publisher skill automatically; that requires its own reviewed skill update.
+Invoke this text lint explicitly where it is needed. Keep results and triage decisions outside distributed artifacts unless an approved release contract requires them. Do not silently suppress rules or replace an unavailable native run with a simulated score. This lint does not replace claim, source, security, rights, accessibility, or independent release checks. Installing it does not automatically modify other workflows.
 
 ## Privacy, licensing, portability
 

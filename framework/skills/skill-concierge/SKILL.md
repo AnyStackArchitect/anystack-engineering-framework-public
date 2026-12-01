@@ -72,7 +72,7 @@ Examples:
 - "Review this architecture and tell me what is wrong." -> architecture-review capability.
 - "This DR test went sideways. Figure out what actually happened." -> failure reconstruction capability.
 - "I do not trust this vendor claim. Prove it before I tell a customer." -> lab validation capability.
-- "Take this book through the publishing house." -> publishing controller capability.
+- "Take this approved software change through final testing and release." -> software build controller and release publisher capabilities.
 - "Continue this recovery project from these new documents." -> recovery project controller capability.
 - "What did we actually learn this week?" -> weekly knowledge-harvest capability.
 

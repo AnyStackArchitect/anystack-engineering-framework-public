@@ -269,8 +269,8 @@
     },
     {
       "path": "skills/agent-007-screenshot-sleuth/references/v2.25-publication-assurance.md",
-      "size": 2705,
-      "sha256": "10adbd327b5b9907259f6286c52138b96cdb0d49041699749d52d8789d080140"
+      "size": 2681,
+      "sha256": "d76d2eec45e9974fee78e54b0106958ca96ab061e8ad5e0c4c13033f3a7044f7"
     },
     {
       "path": "skills/agent-007-screenshot-sleuth/scripts/bounded_zip.py",
@@ -564,8 +564,8 @@
     },
     {
       "path": "skills/skill-concierge/references/skill-registry-contract.md",
-      "size": 1927,
-      "sha256": "a3821757d9d70c47a5b163b93b18579cf55b45b3e3ba0bcbecf882059a232435"
+      "size": 1984,
+      "sha256": "ae86e890512c06e70401015f10847dc212eb12886b9e833087d182e382f1ce96"
     },
     {
       "path": "skills/skill-concierge/references/skill-release.json",
@@ -579,8 +579,8 @@
     },
     {
       "path": "skills/skill-concierge/SKILL.md",
-      "size": 9473,
-      "sha256": "b6c37b0e562f941d90539ed0fbd960dee3ddd721a7e7f664740bd3006a93b137"
+      "size": 9526,
+      "sha256": "7728b9f39d67f5f2a391910ff47e8af9e00c1d446894545f6edb1c249f62584a"
     },
     {
       "path": "skills/skill-concierge/tests/test_skill_registry.py",
@@ -6434,8 +6434,8 @@
     },
     {
       "path": "skills/slopvac-editorial-gate/references/operations.md",
-      "size": 6188,
-      "sha256": "d9d065a30bff9127f27df38f74db2081b587608929c58e9a4c1e13738724f337"
+      "size": 5900,
+      "sha256": "4e68311f5d4b43c8e2a4e874cdf37e34c91d80f11461133c8b2576589d832798"
     },
     {
       "path": "skills/slopvac-editorial-gate/references/skill-release.json",
@@ -6444,8 +6444,8 @@
     },
     {
       "path": "skills/slopvac-editorial-gate/references/v2.25-publication-assurance.md",
-      "size": 2705,
-      "sha256": "10adbd327b5b9907259f6286c52138b96cdb0d49041699749d52d8789d080140"
+      "size": 2681,
+      "sha256": "d76d2eec45e9974fee78e54b0106958ca96ab061e8ad5e0c4c13033f3a7044f7"
     },
     {
       "path": "skills/slopvac-editorial-gate/scripts/offline_entry.py",

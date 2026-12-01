@@ -12,7 +12,7 @@ The installed skills root must reflect the actual environment. When not accessib
 Recommended manifest syntax for *updated* skills (do not inject into all installed skills as fake metadata):
 
 ```json
-{"skill":"anystackarchitect-publisher", "release_label":"2.14-P2.1", "required_skills":["secret-disclosure-preflight","agent-007-screenshot-sleuth","slopvac-editorial-gate"]}
+{"skill":"software-build-controller", "release_label":"EXAMPLE-ONLY", "required_skills":["software-build-core"]}
 ```
 
-The snapshot is a user-visible working artifact outside the skill ZIP. It does not contain credentials or source files, but it exposes exact installed skill names and hashes; do not publish it as a public release without user permission.
+The release label above is illustrative; substitute a release value verified from the actual installed skill metadata. The snapshot is a user-visible working artifact outside the skill ZIP. It does not contain credentials or source files, but it exposes exact installed skill names and hashes; do not publish it as a public release without user permission.
