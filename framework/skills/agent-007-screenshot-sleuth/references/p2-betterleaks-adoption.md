@@ -19,7 +19,7 @@ On a whole-package disclosure review, after freezing the exact ZIP candidate:
      --secret-scan-report <external-p2-qa>/secret-scan.json
    ```
 
-   Only if independently approved per-finding intentional-safe dispositions exist add `--secret-scan-dispositions <external-private-ledger.csv>`. Keep this ledger outside the public ZIP. Publisher v2.14 must independently rerun Agent 007 and native P2 verification against the same ZIP before full release.
+   Only if independently approved per-finding intentional-safe dispositions exist add `--secret-scan-dispositions <external-private-ledger.csv>`. Keep this ledger outside the public ZIP. The release owner must verify Agent 007 and native P2 evidence against the same exact ZIP before approving distribution.
 
 ## Security and coverage
 

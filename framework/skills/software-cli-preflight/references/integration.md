@@ -22,7 +22,7 @@ Source SHA covers file bytes or an ordered relative-path/file-size/file-SHA inve
 - **Software Release Gatekeeper**: independently rerun applicable actionlint, zizmor, ShellCheck on the final exact candidate; use relevant final-verification records and full independent regression/test evidence.
 - **Software Production Hardener**: assess zizmor findings, severity, confidence, and real exploitability; no automatic waiver.
 - **Technical Example Verifier**: use ShellCheck on extracted Bash/POSIX code blocks; maintain line-offset/source-location mapping and separately verify prerequisites, side effects, target OS and runtime claims.
-- **AnyStackArchitect Publisher**: consumes Technical Example Verifier outcomes. Does not call shell-specific lint on articles without shell examples.
+- **External technical documentation**: consume Technical Example Verifier outcomes when shell examples are present; do not run shell-specific lint on prose without shell code.
 
 ## Native test invocation examples
 

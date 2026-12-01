@@ -1,6 +1,6 @@
 ---
 name: slopvac-editorial-gate
-description: Run a real SlopVac prose-quality and AI-writing-pattern lint, assess findings without erasing author voice, correct justified issues, rerun the tool, and hand the draft back to an independent reviewer. Use for AnyStackArchitect articles, technical books, client emails, professional documents, runbooks, customer-facing proposals, software UI copy, README/release text, and source-code comments when the user requests a slop check, editorial gate, AI-writing cleanup, prepublication polish, or objective prose-quality review. Do not substitute this check for fact-checking, technical validation, security review, or release approval.
+description: Run a real SlopVac prose-quality and AI-writing-pattern lint, assess findings without erasing author voice, correct justified issues, rerun the tool, and hand the draft back to an independent reviewer. Use for technical articles, software documentation, client emails, professional documents, runbooks, customer-facing proposals, software UI copy, README/release text, and source-code comments when the user requests a slop check, editorial gate, AI-writing cleanup, prepublication polish, or objective prose-quality review. Do not substitute this check for fact-checking, technical validation, security review, or release approval.
 ---
 
 # SlopVac Editorial Gate
@@ -28,7 +28,7 @@ the archive and executable before execution. See the operations guide for setup.
 
 ## Early bundled-runtime preflight
 
-Before expensive AnyStackArchitect publication work or full offline SlopVac execution, run `python3.13 scripts/preflight_runtime.py --out /mnt/data/qa/slopvac-runtime-preflight.json`. This verifies the host interpreter and checks the **actual** engine ABI/OS/architecture, pinned source/dependency hashes and both executable versions without a network request or article scan. `READY` means the offline runtime can launch; it is **not** SlopVac lint PASS and does not replace `run_gate.py`. A nonzero or `BLOCKED_RUNTIME` result means stop this environment's editorial gate before expending work. Do not fallback silently to PyPI/uvx or simulate a score. See `references/operations.md`.
+Before full offline SlopVac execution, run `python3.13 scripts/preflight_runtime.py --out /mnt/data/qa/slopvac-runtime-preflight.json`. This verifies the host interpreter and checks the **actual** engine ABI/OS/architecture, pinned source/dependency hashes and both executable versions without a network request or article scan. `READY` means the offline runtime can launch; it is **not** SlopVac lint PASS and does not replace `run_gate.py`. A nonzero or `BLOCKED_RUNTIME` result means stop this environment's editorial gate before expending work. Do not fallback silently to PyPI/uvx or simulate a score. See `references/operations.md`.
 
 ## Execute the gate
 
@@ -48,7 +48,7 @@ Before expensive AnyStackArchitect publication work or full offline SlopVac exec
 
 ## Integration boundaries
 
-- **AnyStackArchitect Publisher / books:** invoke this gate after the author's own voice cleanup and before the independent reviewer/graphics/output packaging. `normal` applies to articles even when their subject is a runbook; `strict` is for actual procedural runbooks. If any editorial change alters a technical claim, rerun claim/source/technical/example/link checks and every downstream impacted proof. The publisher must explicitly invoke this skill; installation alone does not patch another skill.
+- **External documentation:** apply this lint to the actual text being reviewed, and leave unrelated authoring and release decisions to the responsible workflow. Use `normal` for regular prose and `strict` for procedural runbooks. If an edit changes technical claims, rerun the affected technical and source checks. This skill does not supply an end-to-end content-production process.
 - **Client Email Responder / cover letters / LinkedIn / professional documents:** apply concise `normal` or `relaxed` appropriately; do not blunt the user's established voice or introduce new obligations.
 - **Application / code repositories:** limit this gate to text, comments, customer docs, installation/setup messages, and PR/release prose. It is not code-quality, build, release, accessibility, security, or user-interface functional testing. Never add a GitHub Action without separately approved repository changes.
 

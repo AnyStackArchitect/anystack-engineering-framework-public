@@ -208,4 +208,4 @@ The package scanner is a deterministic first pass, not a replacement for visual/
 
 ### P2 native integration
 
-The additive contract is `references/p2-betterleaks-adoption.md`, including the corrected final-ZIP `--secret-scan-report` command and external, non-self-referential SHA attestation required by AnyStack Publisher v2.14. `secret-disclosure-preflight` provides machine evidence for secret detection; Agent 007 retains independent ownership of public-safe disclosure review. No Betterleaks binary is part of Agent 007.
+The additive contract is `references/p2-betterleaks-adoption.md`, including the corrected final-ZIP `--secret-scan-report` command and external, non-self-referential SHA attestation used for exact-package release evidence. `secret-disclosure-preflight` provides machine evidence for secret detection; Agent 007 retains independent ownership of public-safe disclosure review. No Betterleaks binary is part of Agent 007.

@@ -249,8 +249,8 @@
     },
     {
       "path": "skills/agent-007-screenshot-sleuth/references/p2-betterleaks-adoption.md",
-      "size": 4367,
-      "sha256": "561071df4c98aaec366a6eff7bb287bbbcd6d10471a273071ac178fdc2c9ad44"
+      "size": 4368,
+      "sha256": "d527c7a7b06e496af39e960200076251dc7efeed27e75138a86f6cf6d9e8f3ca"
     },
     {
       "path": "skills/agent-007-screenshot-sleuth/references/package-disclosure-checklist.md",
@@ -269,8 +269,8 @@
     },
     {
       "path": "skills/agent-007-screenshot-sleuth/references/v2.25-publication-assurance.md",
-      "size": 4410,
-      "sha256": "097ca90c2effdaeca52e09973f7f3ebd91e719548bc99225690d735880e1899d"
+      "size": 2705,
+      "sha256": "10adbd327b5b9907259f6286c52138b96cdb0d49041699749d52d8789d080140"
     },
     {
       "path": "skills/agent-007-screenshot-sleuth/scripts/bounded_zip.py",
@@ -304,8 +304,8 @@
     },
     {
       "path": "skills/agent-007-screenshot-sleuth/SKILL.md",
-      "size": 12312,
-      "sha256": "0577d79576f6b82a8a4ddd48ff23568fe24883e094414817923a4b084a4b7391"
+      "size": 12315,
+      "sha256": "9f6357b4d6ef012ca69254c9251fbb23abbc6a413a3fd0389935b21861c25d84"
     },
     {
       "path": "skills/agent-007-screenshot-sleuth/tests/test_image_metadata_regression.py",
@@ -6444,8 +6444,8 @@
     },
     {
       "path": "skills/slopvac-editorial-gate/references/v2.25-publication-assurance.md",
-      "size": 4410,
-      "sha256": "097ca90c2effdaeca52e09973f7f3ebd91e719548bc99225690d735880e1899d"
+      "size": 2705,
+      "sha256": "10adbd327b5b9907259f6286c52138b96cdb0d49041699749d52d8789d080140"
     },
     {
       "path": "skills/slopvac-editorial-gate/scripts/offline_entry.py",
@@ -6469,8 +6469,8 @@
     },
     {
       "path": "skills/slopvac-editorial-gate/SKILL.md",
-      "size": 9160,
-      "sha256": "83e1e0a168d6cb7ac02c8d3e7eec3d7d28d2ba01ba48e840cdc21c25fc3bd01b"
+      "size": 8991,
+      "sha256": "86ca6537434bf89a098ff10fb7c3262af59fbd666648679e6f3049e2682e8e48"
     },
     {
       "path": "skills/slopvac-editorial-gate/tests/test_portable_python.py",
@@ -6739,8 +6739,8 @@
     },
     {
       "path": "skills/software-cli-preflight/references/integration.md",
-      "size": 4377,
-      "sha256": "73991b598e0bc51813fc3b611cbc550c6c5ea59afba83fc10c0d09267d20e54b"
+      "size": 4403,
+      "sha256": "82313d16bddf8be989f8eb681ee789635fe0515a3c740d7c9d9d20763a57d29a"
     },
     {
       "path": "skills/software-cli-preflight/references/portable-setup.md",
