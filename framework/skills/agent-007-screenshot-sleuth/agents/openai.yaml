@@ -1,0 +1,15 @@
+interface:
+  display_name: Agent 007 Screenshot Sleuth
+  short_description: Sanitize technical artifacts and scan complete publication packages
+    for disclosure risk.
+  icon: image
+  primary_color: '#111111'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

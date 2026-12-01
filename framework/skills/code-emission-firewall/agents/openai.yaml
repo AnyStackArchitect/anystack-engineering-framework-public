@@ -1,0 +1,13 @@
+interface:
+  display_name: Code Emission Firewall
+  short_description: Strict pre-emission verification for final copyable code blocks;
+    not a repo-wide build or release gate.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+# P1 independent CLI evidence gate
+
+The installed `software-cli-preflight` tool skill provides three offline checks. Invoke it for the final frozen candidate if applicable, then rerun its exact-source verifier (`verify_gate.py`) against the final workflow/shell script bytes. Every selected workflow must be checked by actionlint and offline zizmor, with zero unchecked files. Every selected shell script must be checked by ShellCheck; Windows PowerShell/CMD are outside this scanner's scope. Zero applicable files = NOT_APPLICABLE with accurate inventory, not a clean CLI result.
+
+Preserve the original scanner findings/IDs, source line, severity, tool/manifest hash, and selected file inventory in release evidence. Any script/workflow change invalidates evidence. If an applicable scan cannot execute or has incomplete coverage, the gate is BLOCKED. A documented risk exception to a security finding is not a native PASS, and cannot waive syntax defects by itself. Final CLEAN still requires the full independent release gate with zero changes. zizmor offline mode excludes online audits; don't imply otherwise.

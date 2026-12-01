@@ -1,0 +1,13 @@
+interface:
+  display_name: Software Build Core
+  short_description: Canonical software build state, SHA/tree provenance, gate invalidation,
+    and resumable handoffs; not the implementation controller.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

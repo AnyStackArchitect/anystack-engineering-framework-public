@@ -1,0 +1,13 @@
+interface:
+  display_name: Software Test Architect
+  short_description: Design durable regression coverage and turn every real bug into
+    a test.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

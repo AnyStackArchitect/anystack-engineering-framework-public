@@ -1,0 +1,13 @@
+interface:
+  display_name: Software UI Experience Reviewer
+  short_description: Independently review operator-facing UI behavior, copy, states,
+    and regressions.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

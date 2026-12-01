@@ -1,0 +1,14 @@
+{
+  "release_version": "2.25",
+  "release_label": "2.25-source-bound-publication-assurance",
+  "skill": "agent-007-screenshot-sleuth",
+  "evidence_schema_versions": [
+    "2.25",
+    "2.21",
+    "1.0"
+  ],
+  "supported_runtime": "CPython 3.13 / Linux x86_64 for coordinated full-stack tools",
+  "dependencies": [],
+  "status": "SOURCE_BASELINE",
+  "release_authorization": "See external exact-archive release manifest and no-change gate receipt."
+}

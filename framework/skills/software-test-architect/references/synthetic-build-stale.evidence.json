@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "SYN-BUILD-002",
+  "case_id": "SYN-CASE-BUILD",
+  "status": "not-run",
+  "target": {
+    "identity_kind": "build",
+    "id": "synthetic-build",
+    "version": "0.0.1",
+    "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tree_sha": "1111111111111111111111111111111111111111",
+    "artifact_sha256": "ec68f4580d194892abdeb9641074070db7057937c84a1bcf2e33e2034d4f8d85",
+    "environment_fingerprint": "synthetic-ubuntu"
+  },
+  "collection": {
+    "collected_at": "2026-01-15T16:00:00Z",
+    "clock_basis": "utc-verified",
+    "source_timezone": "UTC",
+    "clock_skew_ms": null,
+    "clock_uncertainty_ms": null,
+    "clock_notes": "Synthetic example. Source log clock is 5s fast versus reference."
+  },
+  "tool": {
+    "name": "synthetic-fixture-author",
+    "version": null,
+    "availability": "not-checked",
+    "runtime_platform": null
+  },
+  "invocation": {
+    "command_query_ref": null,
+    "parameters_sha256": null,
+    "execution_class": "not-run",
+    "authorization_ref": null
+  },
+  "source_artifacts": [
+    {
+      "artifact_id": "SRC-BUILD-OLD",
+      "kind": "other",
+      "display_name": "synthetic-old-build.txt",
+      "sha256": "ec68f4580d194892abdeb9641074070db7057937c84a1bcf2e33e2034d4f8d85",
+      "size_bytes": 23,
+      "provenance_ref": "fixtures/synthetic-old-build.txt",
+      "capture_location": "Synthetic generated build fixture"
+    }
+  ],
+  "derived_artifacts": [],
+  "observations": [
+    {
+      "observation_id": "OBS-BUILD-01",
+      "summary": "Earlier test belongs to old package hash",
+      "observed_time_raw": null,
+      "observed_time_utc": null,
+      "time_uncertainty_ms": null,
+      "source_locations": [
+        {
+          "artifact_id": "SRC-BUILD-OLD",
+          "locator_kind": "record-key",
+          "locator": "bytes"
+        }
+      ],
+      "contradicts_observation_ids": []
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-BUILD-01",
+      "statement": "Old candidate previously tested; not evidence of changed candidate",
+      "classification": "not-established",
+      "confidence": "high",
+      "supporting_observation_ids": [
+        "OBS-BUILD-01"
+      ],
+      "contradicting_observation_ids": [],
+      "next_test": "Rerun test gate against new build hash dcdb58600c85fecfd8735ee564879e6f079cb1ed2c2c4051936a7ee613ee5c20",
+      "causal_basis_ref": null
+    }
+  ],
+  "coverage_gaps": [],
+  "redaction": {
+    "status": "not-applicable",
+    "sensitive_source_retained_locally": false,
+    "outbound_sensitive_content_removed": true,
+    "notes": "Entire record and artifacts generated synthetically; no real customer data."
+  },
+  "staleness": {
+    "state": "stale",
+    "last_checked_at": "2026-01-15T16:30:00Z",
+    "reasons": [
+      "Observed candidate bytes changed from ec68f4580d194892abdeb9641074070db7057937c84a1bcf2e33e2034d4f8d85 to dcdb58600c85fecfd8735ee564879e6f079cb1ed2c2c4051936a7ee613ee5c20; no fresh gate run."
+    ],
+    "basis_identity": "ec68f4580d194892abdeb9641074070db7057937c84a1bcf2e33e2034d4f8d85"
+  },
+  "imported_ids": [
+    {
+      "system": "software-build-core",
+      "kind": "test",
+      "original_id": "TEST-PRIOR-42",
+      "local_id": "CLM-BUILD-01"
+    }
+  ]
+}

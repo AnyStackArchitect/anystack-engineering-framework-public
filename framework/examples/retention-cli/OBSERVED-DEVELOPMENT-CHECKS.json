@@ -1,0 +1,313 @@
+{
+  "scope": "Synthetic sample development and regression checks; not independent release approval",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "checks": [
+    {
+      "label": "initialize",
+      "command": [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "no line ending conversion",
+      "command": [
+        "git",
+        "config",
+        "core.autocrlf",
+        "false"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "stage baseline",
+      "command": [
+        "git",
+        "add",
+        "--all"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "commit baseline",
+      "command": [
+        "git",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-qm",
+        "Synthetic baseline"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "baseline identity",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "4fe3f94fea8405c175c3a924cebdb98afdb76310\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "baseline tree",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "6e920bbc61b2647a3b9491964538adedf8b7f79f\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "baseline regression",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "test_default_cli (test_capacity.CapacityTests.test_default_cli) ... ok\ntest_invalid_days (test_capacity.CapacityTests.test_invalid_days) ... ok\ntest_known_answer (test_capacity.CapacityTests.test_known_answer) ... ok\ntest_minimum (test_capacity.CapacityTests.test_minimum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 1.494s\n\nOK\n",
+      "pass": true
+    },
+    {
+      "label": "baseline CLI",
+      "command": [
+        "python",
+        "-B",
+        "capacity.py",
+        "10",
+        "7"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "70 GiB\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "new flag not implemented on baseline",
+      "command": [
+        "python",
+        "-B",
+        "capacity.py",
+        "10",
+        "7",
+        "--copies",
+        "2"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "stdout": "",
+      "stderr": "usage: capacity.py [-h] daily_gib days\ncapacity.py: error: unrecognized arguments: --copies 2\n",
+      "pass": true
+    },
+    {
+      "label": "create feature branch",
+      "command": [
+        "git",
+        "switch",
+        "-c",
+        "feature/independent-copies"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "Switched to a new branch 'feature/independent-copies'\n",
+      "pass": true
+    },
+    {
+      "label": "stage candidate",
+      "command": [
+        "git",
+        "add",
+        "--all"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "commit candidate",
+      "command": [
+        "git",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-qm",
+        "Synthetic copies feature"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "candidate identity",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "c22edcdcbf20988794ee602c8a2ea8738480b518\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "candidate tree",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "2e6ecaa0251665226f65c879330adebc7b435399\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "candidate regression",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "test_cli_copies (test_capacity.CapacityTests.test_cli_copies) ... ok\ntest_copies_known_answer (test_capacity.CapacityTests.test_copies_known_answer) ... ok\ntest_copies_minimum (test_capacity.CapacityTests.test_copies_minimum) ... ok\ntest_default_cli (test_capacity.CapacityTests.test_default_cli) ... ok\ntest_invalid_cli_copies (test_capacity.CapacityTests.test_invalid_cli_copies) ... ok\ntest_invalid_core_copies (test_capacity.CapacityTests.test_invalid_core_copies) ... ok\ntest_invalid_days (test_capacity.CapacityTests.test_invalid_days) ... ok\ntest_known_answer (test_capacity.CapacityTests.test_known_answer) ... ok\ntest_minimum (test_capacity.CapacityTests.test_minimum) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 4.498s\n\nOK\n",
+      "pass": true
+    },
+    {
+      "label": "candidate CLI default",
+      "command": [
+        "python",
+        "-B",
+        "capacity.py",
+        "10",
+        "7"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "70 GiB\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "candidate CLI new behavior",
+      "command": [
+        "python",
+        "-B",
+        "capacity.py",
+        "10",
+        "7",
+        "--copies",
+        "2"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "140 GiB\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "candidate rejects bad copies",
+      "command": [
+        "python",
+        "-B",
+        "capacity.py",
+        "10",
+        "7",
+        "--copies",
+        "0"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "stdout": "",
+      "stderr": "usage: capacity.py [-h] [--copies COPIES] daily_gib days\ncapacity.py: error: argument --copies: positive integer required\n",
+      "pass": true
+    },
+    {
+      "label": "verify clean worktree",
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "label": "verify unchanged candidate",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "c22edcdcbf20988794ee602c8a2ea8738480b518\n",
+      "stderr": "",
+      "pass": true
+    }
+  ],
+  "baseline": {
+    "sha": "4fe3f94fea8405c175c3a924cebdb98afdb76310",
+    "tree": "6e920bbc61b2647a3b9491964538adedf8b7f79f"
+  },
+  "candidate": {
+    "sha": "c22edcdcbf20988794ee602c8a2ea8738480b518",
+    "tree": "2e6ecaa0251665226f65c879330adebc7b435399"
+  },
+  "independent_gate": "NOT RUN",
+  "status": "DEVELOPMENT CHECKS PASS"
+}

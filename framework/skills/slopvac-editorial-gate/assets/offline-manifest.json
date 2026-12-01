@@ -1,0 +1,34 @@
+{
+  "files": {},
+  "platform": "Linux x86-64",
+  "python_abi": "cp313-linux-x86_64",
+  "slopvac_version": "2.11.0",
+  "source_archive_sha256": "2e5de60c04037eb403934e2b1270fd0d4398d0e5f3b61c490d8534e6ef5d9013",
+  "trees": {
+    "src": "97eea82931aa16ec763606053a522c7169c714633a4a59ecd5d1e7a0c9fa935b",
+    "vendor-py313": "f2b44d5fd0149efb16bb2d1a71d1f4a13617ceec68c574e6a555cbcdbb6c2d2f"
+  },
+  "vale_archive_sha256": "867534ddb678abca7f214bc4706ead0922bd5252ffe8035fc227013f66c8b214",
+  "vale_binary_sha256": "edfdfd7c78eacd42153b502eb8da96347940e573364c77ed34285780322cf78b",
+  "vale_version": "3.24.0",
+  "vendored_dependencies": {
+    "PyYAML": "6.0.3",
+    "annotated-types": "0.8.0",
+    "attrs": "26.1.0",
+    "click": "8.1.8",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "markdown-it-py": "4.2.0",
+    "mdurl": "0.1.2",
+    "pathspec": "1.1.1",
+    "pydantic": "2.13.5",
+    "pydantic-core": "2.46.5",
+    "pygments": "2.20.0",
+    "referencing": "0.37.0",
+    "regex": "2026.5.9",
+    "rich": "15.0.0",
+    "rpds-py": "2026.5.1",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.4"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "release_version": "2.25.2",
+  "release_label": "2.25.2-provisioned-runtime",
+  "skill": "slopvac-editorial-gate",
+  "evidence_schema_versions": [
+    "2.25",
+    "2.21",
+    "1.0"
+  ],
+  "supported_runtime": "Linux x86-64; operator-provisioned GIL-enabled CPython 3.13 and pinned Vale 3.24.0 archive",
+  "dependencies": [],
+  "status": "SOURCE_BASELINE",
+  "release_authorization": "See external exact-archive release manifest and no-change gate receipt."
+}

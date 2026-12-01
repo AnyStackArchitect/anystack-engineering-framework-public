@@ -1,0 +1,1395 @@
+# Four categories in one multi-document YAML file, one document per catalog file.
+#
+# Source: the retired AI-tells catalog, consolidated into the rules below.
+#
+# Every rule traces to one catalog entry. Where an entry has a mechanizable core
+# and a judgement remainder, TWO rules carry the same catalog row and
+# cross-reference each other in provenance.note.
+#
+# The index states the decision procedure this file cannot encode per-rule: no
+# single tell proves anything, and three or more in one passage is the rewrite
+# signal. Rewrite the fact densely; delete only where the sentence carries no fact.
+---
+id: ai-tells-structure
+title: AI tells -- rhetorical structure
+description: >-
+  Structure tells endure across model generations because preference training
+  produces them: raters reward length, markdown, bulleted symmetry, and confident
+  even-handedness, so every generation reconverges on the same shapes even as the
+  vocabulary changes. Weight these above any word list.
+weight: 1.5
+recommended_for: [consumer, internal, change-comms]
+rules:
+  - id: contrastive-inversion-frames
+    name: Cut the strawman half of a contrastive frame
+    kind: pattern
+    severity: error
+    message: "contrastive inversion: {match} -- state what the thing is; cut the strawman"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    pattern: '\b(?:it''s|it is|this isn''t|this is not|that''s not|it''s not|it isn''t)\s+(?:not|less about)\b[^.!?]{1,80}\b(?:it''s|it is|and more about|but rather)\b|(?:^|[.!?][ \t]+)(?:the|a|an|this|that|these|those|our|your|my|his|her|its|their)\s+[\w-]+(?:\s+[\w-]+){0,3}\s+(?:is|are|was|were|does|do|did|has|have|had|can|cannot|will|would|should|must|[a-z][\w-]*(?:s|ed))\b(?:\s+[\w-]+){0,6}\s*[,;]\s+(?:(?:it|this|that|they|these|those)\s+(?:is|are|was|were|does|do|did|has|have|had|can|cannot|will|would|should|must)\s+not|not)\s+[^.!?\n]{1,50}'
+    ignore_case: true
+    fix: Delete the negated half and state what the thing is.
+    examples:
+      - bad: It's not a linter, it's a review partner.
+        good: The linter reports 61 rules and scores the document.
+      - bad: It's less about speed and more about determinism.
+        good: The gate produces the same findings on every run.
+      - bad: The Harness Measures, It Does Not Judge
+        good: The Harness Measures.
+      - bad: The parser reads JSON; it does not read YAML.
+        good: The parser reads JSON.
+      - bad: The client supports HTTP; it does not support FTP.
+        good: The client supports HTTP.
+    ai_signal: strong
+    ai_signal_source: measured
+    provenance:
+      source: 'AI tells catalog — structure.md ("Contrastive inversion")'
+      url: https://gc.ai/blog/ai-writing-pattern-to-know-contrastive-negation
+      note: >-
+        The mechanizable core of the single most-cited current tell. Judgement
+        remainder in ai-tells-structure.contrastive-inversion-remainder, which
+        covers the forms that carry no fixed frame. Upstream Vale
+        ai-tells.ContrastiveNegation and ai-tells.ContrastiveFormulas cover
+        overlapping ground and stay enabled, so expect duplicate findings until one
+        side is disabled.
+
+  - id: definitional-negation-pair
+    exceptions: [quotation, factual-correction]
+    name: Cut a cross-sentence definitional contrast
+    kind: pattern
+    severity: warning
+    message: "definitional contrast across sentences: {match} -- state what the thing is once; cut the invented alternative"
+    scope: paragraph
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    pattern: '\b(?:it|this|that|they|these|those|(?:the|this|that|these|those|our|your|its|a|an)\s+[\w-]+(?:\s+[\w-]+)?|[A-Z][\w-]*)\s+(?:is|are|was|were|''s|''re)\s+(?:not\s+)?(?:a|an|the|about|just|simply|merely|only|whether|another|some|meant|intended|designed|there|here|because|how|what|where|when|why|to)\b[^.!?;\n]{1,90}[.;:—–]\s+(?:it|this|that|they|these|those|the\s+[\w-]+(?:\s+[\w-]+)?|[A-Z][\w-]*)\s*(?:(?:is|are|was|were|does|do|did)\s+not|isn''t|aren''t|wasn''t|weren''t|doesn''t|don''t|didn''t|''s\s+not|''re\s+not)\s+(?:(?:about|just|simply|merely|only|whether|because|how|what|where|when|why)\b|(?:a|an|the|another|some|your)\s+(?:[\w-]+\s+){0,2}?(?:requirement|silver\s+bullet|magic\s+bullet|panacea|magic|afterthought|luxury|nice-to-have|checkbox|check-box|formality|ritual|ceremony|badge|trophy|vanity\s+metric|buzzword|slogan|gimmick|trick|hack|workaround|band-?aid|crutch|stopgap|toy|demo|fad|trend|hype|marketing\s+\w+|sales\s+pitch|dogma|religion|cult|philosophy|mindset|journey|destination|sprint|marathon|race|competition|contest|popularity\s+contest|excuse|accident|coincidence|mistake|failure|matter\s+of|question\s+of|sign\s+of|one-off|big[- ]bang\s+\w+|rewrite|black\s+box|free\s+lunch|holy\s+grail|end\s+in\s+itself|means\s+to\s+an\s+end|replacement\s+for|substitute\s+for|goal|target|feature|bug|phase|dashboard|guarantee|theory|opinion|exercise|shortcut|place\s+for|time\s+for|way\s+to)\b|meant\b|intended\b|designed\b|there\b|here\b|to\b)[^.!?\n]{0,90}|\b(?:it|this|that|they|these|those|(?:the|this|that|these|those|our|your|its|a|an)\s+[\w-]+(?:\s+[\w-]+)?|[A-Z][\w-]*)\s*(?:(?:is|are|was|were|does|do|did)\s+not|isn''t|aren''t|wasn''t|weren''t|doesn''t|don''t|didn''t|''s\s+not|''re\s+not)\s+(?:(?:about|just|simply|merely|only|whether|because|how|what|where|when|why)\b|(?:a|an|the|another|some|your)\s+(?:[\w-]+\s+){0,2}?(?:requirement|silver\s+bullet|magic\s+bullet|panacea|magic|afterthought|luxury|nice-to-have|checkbox|check-box|formality|ritual|ceremony|badge|trophy|vanity\s+metric|buzzword|slogan|gimmick|trick|hack|workaround|band-?aid|crutch|stopgap|toy|demo|fad|trend|hype|marketing\s+\w+|sales\s+pitch|dogma|religion|cult|philosophy|mindset|journey|destination|sprint|marathon|race|competition|contest|popularity\s+contest|excuse|accident|coincidence|mistake|failure|matter\s+of|question\s+of|sign\s+of|one-off|big[- ]bang\s+\w+|rewrite|black\s+box|free\s+lunch|holy\s+grail|end\s+in\s+itself|means\s+to\s+an\s+end|replacement\s+for|substitute\s+for|goal|target|feature|bug|phase|dashboard|guarantee|theory|opinion|exercise|shortcut|place\s+for|time\s+for|way\s+to)\b|meant\b|intended\b|designed\b|there\b|here\b|to\b)[^.!?;\n]{0,90}[.;:—–]\s+(?:it|this|that|they|these|those|the\s+[\w-]+(?:\s+[\w-]+)?|[A-Z][\w-]*)\s*(?:is|are|was|were|''s|''re)\s+(?:a|an|the|about|just|simply|merely|only|whether|another|some|meant|intended|designed|there|here|because|how|what|where|when|why|to)\b[^.!?\n]{0,90}|\b(?:it|this|that|they|these|those|(?:the|this|that|these|those|our|your|its|a|an)\s+[\w-]+(?:\s+[\w-]+)?|[A-Z][\w-]*)\s*(?:(?:is|are|was|were|does|do|did)\s+not|isn''t|aren''t|wasn''t|weren''t|doesn''t|don''t|didn''t|''s\s+not|''re\s+not)\s+\w+[^.!?;\n]{0,60}[.;:—–]\s+(?:it|this|that|they|these|those|the\s+[\w-]+(?:\s+[\w-]+)?|[A-Z][\w-]*)\s*(?:is|are|was|were|''s|''re)\s+\w+(?:\s+\w+)?,\s+not\b|\bnot\s+because\b[^.!?\n]{1,80}\bbut\s+because\b'
+    ignore_case: true
+    fix: Keep the sentence that says what the thing is; delete the one that says what it is not, unless the negated half states an independent fact a reader would otherwise assume.
+    examples:
+      - bad: Testing is not a phase. It is a habit.
+        good: Run the tests on every push.
+      - bad: The monorepo is a coordination boundary. It is not a requirement to combine services into one deployment.
+        good: The monorepo holds the four services; each still deploys on its own.
+      - bad: This isn't about speed. It's about correctness.
+        good: The gate rejects malformed input before it reaches the parser.
+      - bad: The question is not whether the cache is sophisticated. It is whether freshness justifies the cost.
+        good: Freshness decides the design; the cache is invalidated on every catalog event.
+      - bad: The plugin is not loaded at all; it is replaced, not merged.
+        good: The project plugin replaces the user plugin of the same name.
+      - bad: Not because it is fast, but because it is deterministic.
+        good: It is deterministic, so repeated runs produce the same result.
+      - bad: Documentation is not an afterthought. It is a feature.
+        good: The docs build runs in the same pipeline as the code.
+      - good: The limit is 100 requests per minute. It is not configurable.
+        bad: The limit is a ceiling. It is not a target to aim for.
+      - good: The lock is a lease. It is not a mutex.
+        bad: Security is not a checkbox. It is a process.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — structure.md ("Contrastive inversion", "Strawman antithesis")'
+      url: https://gc.ai/blog/ai-writing-pattern-to-know-contrastive-negation
+      note: >-
+        The two-sentence form of the contrastive inversion: "X is A. X is not B."
+        and its mirror, with the subject repeated or pronominalised. The
+        single-sentence frame (ai-tells-structure.contrastive-inversion-frames)
+        stops at a sentence boundary, so this rule runs at paragraph scope, where
+        the native engine matches against the whole block (list items and quotes
+        included; Vale's paragraph scope skips both, so the rule stays native). The
+        negated half must open with a rhetorical marker ("about", "just",
+        "whether", "because", ...) or with an article followed by one of the
+        rhetorical nouns the tell reaches for ("a requirement", "an afterthought",
+        "a checkbox", "a silver bullet", ...): "It is not configurable" states a
+        property and does not fire, and neither does a definitional distinction
+        over concrete nouns ("The lock is a lease. It is not a mutex."), which the
+        first version of this rule caught 15 times in 15 constructed legitimate
+        sentences. Measured in the 2026-09-12 audit and its follow-up: 0 hits in
+        21k parsed words of pre-2022 human prose and 30k of gated prose; every one
+        of the 5 model-corpus hits kept; 1 of 15 legitimate distinctions fires
+        (an acknowledgement that "is not a guarantee"), down from 15; 8 of 12
+        constructed tells fire, the 4 missed being the same-shape concrete-noun
+        forms that the reviewer's judgement remainder covers. Warning, never
+        error, with a `factual-correction` exception for the sentence a writer
+        keeps.
+
+  - id: staccato-negative-parallel-frames
+    name: Replace a staccato negative run with one sentence
+    kind: pattern
+    severity: warning
+    message: "staccato negative parallel: {match} -- one plain sentence naming the thing"
+    scope: paragraph
+    tiers:
+      strict: enforced
+      normal: advisory
+      relaxed: excluded
+    pattern: '(?:\b[Nn]o(?:t)?\s+[^.!?\n]{1,30}\.\s+){2,}'
+    ignore_case: false
+    fix: Write one declarative sentence naming what the thing is.
+    examples:
+      - bad: Not a bug. Not a feature. A design flaw.
+        good: The loader drops the last row, which is a design flaw.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — structure.md ("Staccato negative parallel")'
+      url: https://tropes.fyi/
+      note: >-
+        Mechanizable core. Upstream ai-tells.ParallelStaccato covers this and is
+        DEMOTED to warning in .vale.ini because its own rule comments concede the
+        pattern is over-broad; this port inherits that level. Judgement remainder in
+        ai-tells-structure.staccato-negative-parallel-remainder.
+
+  - id: tricolon-abuse-core
+    name: Cut a three-item list to the items that carry load
+    kind: pattern
+    severity: warning
+    message: "tricolon: {match} -- cut to the one or two that carry load; break the symmetry"
+    scope: sentence
+    tiers:
+      strict: advisory
+      normal: advisory
+      relaxed: excluded
+    pattern: '\b(\w+(?:-\w+)*),\s+(\w+(?:-\w+)*),\s+and\s+(\w+(?:-\w+)*(?:\s+\w+(?:-\w+)*)*)\b(?=[\s.,;:]|$)'
+    ignore_case: true
+    fix: Keep the one or two items that carry load and break the symmetry.
+    examples:
+      - bad: fast, reliable, and secure
+        good: The gate reports every finding with a line number.
+      - bad: The system is fast, reliable, and battle-tested.
+        good: The gate reports every finding with a line number.
+        note: >-
+          A three-item technical enumeration ("create, update, and delete") is
+          legitimate and this pattern cannot tell it apart -- see the immutable historical record at
+          https://github.com/srobroek/slopvac/blob/18c37dcaf2d11ef43ab9cf4610cae0664e2644af/packages/slopvac-lint/docs/exclusions.md
+          for ai-tells.VerbTricolon (149 hits). The last item may
+          be hyphenated or multiword so a rhetorical "battle-tested" still fires.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — structure.md ("Rule of three / tricolon abuse")'
+      url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+      note: >-
+        Mechanizable core, at warning for the same measured reason
+        ai-tells.VerbTricolon was demoted: 149 hits on the source corpus and the
+        rule cannot distinguish a rhetorical tricolon from a three-item technical
+        enumeration. Judgement remainder in
+        ai-tells-structure.tricolon-abuse-remainder covers the bullet-symmetry and
+        back-to-back-tricolon forms no single-sentence pattern reaches. Upstream
+        ai-tells.VerbTricolon and VerbTricolonDensity stay enabled.
+
+  - id: false-suspense-frames
+    name: Delete the drumroll
+    kind: tokens
+    severity: error
+    message: "false suspense: {match} -- delete the drumroll; state the point"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    tokens:
+      - here's the thing
+      - here is the thing
+      - here's the kicker
+      - here's what most people miss
+      - here's what nobody tells you
+      - here's the catch
+      - here's where it gets interesting
+      - but here's the problem
+      - and here's why
+    ignore_case: true
+    fix: Delete the phrase and state the point.
+    examples:
+      - bad: "Here's the thing: the loader reads the lockfile."
+        good: The loader reads the lockfile.
+    ai_signal: weak
+    ai_signal_source: measured
+    provenance:
+      source: 'AI tells catalog — structure.md ("False-suspense transition")'
+      url: https://tropes.fyi/
+      note: >-
+        Mechanizable core, as a literal token list. Judgement remainder in
+        ai-tells-structure.false-suspense-remainder, because the shape outlives any
+        fixed phrase -- the index records that the cliche palette rotates each model
+        generation (Washington Post analysis of 328,744 ChatGPT messages). Overlaps
+        upstream ai-tells.NarrativePivots and ai-tells.OpeningCliches, which stay
+        enabled.
+
+  - id: fragment-question-pivot
+    name: Replace a question-answer fragment pair with a declarative
+    kind: pattern
+    severity: warning
+    message: "fragment-question pivot: {match} -- one declarative sentence"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: advisory
+      relaxed: excluded
+    pattern: '\b[A-Z][a-z]*(?:\s+\w+){0,3}\?\s+[A-Z]\w*(?:\s+\w+){0,2}\.'
+    ignore_case: false
+    fix: Write one declarative sentence.
+    examples:
+      - bad: The result? Devastating.
+        good: The migration dropped two rows.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — structure.md ("Fragment-question pivot")'
+      url: https://tropes.fyi/
+      note: >-
+        Fully mechanizable as a shape, so no judgement partner. Warning rather than
+        error because a short question followed by a short answer is also a
+        legitimate FAQ form -- calibrate before enforcing outside strict.
+
+  - id: rhetorical-question-transition
+    name: Answer directly instead of asking
+    kind: pattern
+    severity: warning
+    message: "rhetorical question: {match} -- answer directly; delete the question"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: advisory
+      relaxed: excluded
+    pattern: '(?m)^\s*(?:#{1,6}\s*)?(?:So|But|Now|And)?\s*(?:why|what|how|who)\b[^.!?\n]{0,60}\?\s*$'
+    ignore_case: true
+    fix: Delete the question and state the answer.
+    examples:
+      - bad: So why does this matter?
+        good: A false status claim ships a document that lies.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — structure.md ("Rhetorical-question transition")'
+      url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+      note: >-
+        Anchored to a question that occupies a whole line or heading, which is the
+        transition position; a question inside a paragraph is often a real one.
+        Overlaps upstream ai-tells.RhetoricalSelfAnswer and
+        ai-tells.RhetoricalDevices, which stay enabled. Fully mechanizable at this
+        anchor, so no judgement partner.
+
+  - id: meta-narration-frames
+    name: Delete the navigation announcement
+    kind: tokens
+    severity: error
+    message: "meta-narration: {match} -- delete it; navigation is the TOC's job"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    tokens:
+      - let's dive in
+      - let's dive into
+      - let's unpack
+      - let's explore
+      - let's take a look at
+      - let's break this down
+      - we'll explore
+      - we'll walk through
+      - in this guide
+      - buckle up
+    ignore_case: true
+    fix: Delete the sentence; the table of contents carries navigation.
+    examples:
+      - bad: In this guide, we'll explore the loader.
+        good: The loader resolves every path in the manifest.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — structure.md ("Meta-narration")'
+      url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+      note: >-
+        Mechanizable core. The document-opening frame is already mechanised as
+        prose-inflation.document-preamble at a MEASURED 250x slop ratio; this token
+        list reaches the mid-document and imperative forms that rule's anchors miss.
+        Judgement remainder in ai-tells-structure.meta-narration-remainder. Overlaps
+        upstream ai-tells.Metacommentary, ai-tells.UnpackExplore, and
+        ai-tells.StructureAnnouncements, all of which stay enabled.
+
+  - id: summary-closer-frames
+    exceptions: [quotation]
+    name: End on the last fact
+    kind: tokens
+    severity: error
+    message: "summary closer: {match} -- end on the last fact"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    tokens:
+      - in conclusion
+      - to wrap up
+      - to wrap things up
+      - to sum up
+      - in summary
+      - to summarize
+      - to summarise
+      - wrapping up
+      - the bottom line is
+      - all in all
+      - at the end of the day
+      - and that's it
+      - that covers the essentials
+      - happy coding
+      - happy hacking
+      - happy migrating
+      - more to come
+    ignore_case: true
+    fix: Delete the closer; the last fact ends the section.
+    examples:
+      - bad: In conclusion, the gate reads one config file.
+        good: The gate reads one config file.
+      - bad: Happy migrating!
+        good: Restart the worker after the config is written.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — structure.md ("Summary closer")'
+      url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+      note: >-
+        Mechanizable core. Judgement remainder in
+        ai-tells-structure.summary-closer-remainder covers the re-listing form,
+        which carries no marker phrase. "at the end of the day" also appears in
+        prose-inflation.business-jargon; that duplicate is acceptable because the
+        two rules name different fixes. The sign-off tokens ("happy coding",
+        "and that's it", "more to come") were added in the 2026-09-12 audit: each
+        had 0 occurrences in 27k words of pre-2022 human prose and appeared as
+        closers in model-generated guides.
+
+  - id: cataphoric-lead-in-core
+    name: Cut the count forecast
+    kind: pattern
+    severity: warning
+    message: "cataphoric lead-in: {match} -- let the list carry its own length; cut the forecast"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: advisory
+      relaxed: excluded
+    pattern: '\b(?:there are |falls? into |breaks? down into |comes? down to |divides? into |consists? of |has )?(?:two|three|four|five|six|seven)\s+(?:pillars|categories|kinds|types|reasons|things|ways|factors|areas|themes|buckets|dimensions|principles|steps)\b'
+    ignore_case: true
+    fix: Delete the count and let the list carry its own length.
+    examples:
+      - bad: "Three pillars support this: speed, safety, and cost."
+        good: "The gate is fast, refuses an unresolvable style, and runs in CI."
+    ai_signal: strong
+    ai_signal_source: measured
+    provenance:
+      source: 'AI tells catalog — structure.md ("Cataphoric numbered lead-in")'
+      url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+      note: >-
+        Mechanizable core. Judgement remainder in
+        ai-tells-structure.cataphoric-lead-in-remainder covers the paraphrased
+        forecast. Upstream ai-tells.CataphoricForecasting covers this and stays
+        enabled. NOTE the conflict: a numbered forecast is CORRECT in a spec or a
+        procedure where the reader needs to know how many steps remain, which is why
+        relaxed excludes it.
+
+  - id: absolute-assertion-core
+    name: State the claim with its actual scope
+    kind: pattern
+    severity: warning
+    message: 'absolute assertion: {match} -- state the claim with its actual scope'
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    pattern: '(?i:\b(?:the only way to|the single most important|make no mistake|there is no substitute for|the one thing you need|without exception the|always the right|never the right)\b)|\bEvery\s+(?:[A-Z][a-z]*\s+){1,5}(?:Is|Are|Was|Were|Does|Do|Did|Has|Have|Had|Can|Will|Must|Should|Requires?|Accepts?|Maps?|Traces?|Needs?|Uses?|Produces?|Supports?|Contains?|Returns?|Runs?|Fails?)\s+(?:[A-Z][a-z]*\s+){0,8}[A-Z][a-z]*(?=[.!?,;:]|$)'
+    ignore_case: false
+    examples:
+      - bad: The only way to fix this is to re-run the sync.
+        good: One way to fix this is to re-run the sync when the cache is stale.
+      - bad: Every Project Needs A Lockfile.
+        good: A project with more than one direct dependency needs a lockfile.
+    ai_signal: strong
+    ai_signal_source: measured
+    provenance:
+      source: "AI tells catalog — structure.md (\"Absolute assertion\")"
+      url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+      note: >-
+        Mechanizable core. The catalog calls this the MIRROR of hedge stacking:
+        over-commitment reads as generated too, which is why
+        prose-inflation.hedge-stack and this rule are complements, not duplicates.
+        Judgement remainder in ai-tells-structure.absolute-assertion-remainder.
+        Upstream ai-tells.AbsoluteAssertions and ai-tells.FalseExclusivity stay
+        enabled.
+
+  - id: negative-inventory-core
+    name: Cut low-value negative inventory
+    kind: pattern
+    severity: warning
+    message: "negative inventory: {match} -- state the supported behavior or constraint"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    pattern: '\b(?:does|do|did)\s+not\s+pin\b|\bnot\s+pinned\b|\boutside\s+(?:the\s+)?(?:scope|tooling|coverage|repository|contract|matrix|current\s+run)\b|\b(?:is|are|was|were)\s+excluded\b|\bexcluded\s+from\b|\bnot\s+included\b|\brecorded\s+elsewhere\b'
+    ignore_case: true
+    fix: State the actionable behavior, enforced constraint, or reproducible result; delete the inventory otherwise.
+    examples:
+      - bad: "Tooling not pinned: versions may drift."
+        good: The lockfile pins the formatter version used by CI.
+      - bad: "Excluded from this review: browser checks and visual polish."
+        good: Browser checks are not run; use the smoke command before release.
+      - bad: |-
+          | Coverage | Status |
+          |---|---|
+          | Outside tooling scope | Not included |
+        good: The parser test suite covers TOML comments; browser behavior is not run here.
+      - bad: Config is recorded elsewhere.
+        good: The deployment manifest records the region and is the source of truth.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — structure.md ("Negative/exclusion inventory")'
+      note: >-
+        Mechanizable vocabulary for inventories that announce what is absent without
+        giving the reader a decision, constraint, result, or reproduction path.
+        Judgement remainder in ai-tells-structure.negative-inventory-remainder.
+
+  - id: think-of-it-as-core
+    name: Explain the mechanism instead of the metaphor
+    kind: pattern
+    severity: warning
+    message: "teacher voice: {match} -- explain the actual mechanism once; cut the teacher voice"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: advisory
+      relaxed: excluded
+    pattern: '\b(?:think of (?:it|this|them) (?:as|like)|imagine (?:it|this|a)|picture (?:it|this|a)|it''s (?:kind of |sort of )?like a?)\b'
+    ignore_case: true
+    fix: State the mechanism once and delete the analogy.
+    examples:
+      - bad: Think of it like a highway system for data.
+        good: The bus fans one message out to every registered handler.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — structure.md ("Think-of-it-as reflex")'
+      url: https://medium.com/@tdoherty_96508/a-field-guide-to-terrible-ai-writing-6a83ddb6a141
+      note: >-
+        Mechanizable core. Judgement remainder in
+        ai-tells-structure.think-of-it-as-remainder, because an analogy can be
+        introduced with no frame at all.
+
+  - id: vague-attribution-core
+    exceptions: [quotation]
+    name: Name the source or own the claim
+    kind: pattern
+    severity: error
+    message: "vague attribution: {match} -- name the source or own the claim"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: enforced
+    pattern: '\b(?:experts?|researchers?|analysts?|observers?|critics?|studies|surveys?|reports?|sources?|some|many|most)\s+(?:agree|say|note|suggest|argue|believe|report|found|indicate|point out|warn)\b|\b(?:industry|market|recent)\s+(?:reports?|studies|research|analysis|data)\s+(?:shows?|suggests?|indicates?|finds?)\b|\bit is (?:widely|generally|commonly) (?:known|believed|accepted|understood|reported)\b'
+    ignore_case: true
+    fix: Name the source with a citation, or state the claim in your own voice.
+    examples:
+      - bad: Experts agree that lockfiles reduce drift.
+        good: The npm RFC 0012 measured a 40% drop in resolution variance with a lockfile.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — structure.md ("Vague attribution")'
+      url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+      note: >-
+        Mechanizable core, enforced at every tier: an unsourced appeal to authority
+        is a factual defect in any register, and .vale.ini already keeps upstream
+        ai-tells.VagueAttributions at error even for source comments. Judgement
+        remainder in ai-tells-structure.vague-attribution-remainder. This is the
+        one structure rule the source config already trusted enough to gate code
+        comments on.
+
+  - id: audience-straddle-core
+    name: Write for the one audience the doc has
+    kind: pattern
+    severity: warning
+    message: "audience straddle: {match} -- write for the one audience the doc has"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    pattern: '\bwhether you(?:''re| are)\s+a\b[^.!?]{1,60}\bor\b[^.!?]{1,40}|\b(?:beginners? and (?:experts?|professionals?|veterans?)|novices? and (?:experts?|professionals?))\b|\bseasoned (?:pro|professional|veteran|developer)s?\b'
+    ignore_case: true
+    fix: Pick the audience the document has and write for it.
+    examples:
+      - bad: Whether you're a beginner or a seasoned pro, this guide has something for you.
+        good: This guide assumes you have run `apm install` once.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — structure.md ("Audience straddle")'
+      note: >-
+        Mechanizable core. Judgement remainder in
+        ai-tells-structure.audience-straddle-remainder covers the case where the
+        straddle is implicit -- a page that defines `git commit` and then discusses
+        rebase strategy.
+---
+id: ai-tells-register
+title: AI tells -- the chat-assistant register
+description: >-
+  The chat-assistant voice that survived lexical patching. Each entry is a voice,
+  not a word: synonym-swapping does not remove it. Per-model fingerprints inside
+  this register drift fast, so treat model attributions as snapshots.
+weight: 1.5
+recommended_for: [consumer, internal, change-comms]
+rules:
+  - id: faux-candor-core
+    name: Cut the intimacy performance
+    kind: tokens
+    severity: error
+    message: "faux candor: {match} -- cut the intimacy performance; candor is the unhedged claim"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    tokens:
+      - let's be real
+      - let's be honest
+      - honestly?
+      - to be honest
+      - i'll be honest
+      - real talk
+      - if we're being honest
+      - the truth is
+    ignore_case: true
+    fix: Delete the frame and make the claim it was protecting.
+    examples:
+      - bad: "Let's be real: the gate is slow on a cold cache."
+        good: The gate takes 12 s on a cold cache.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — register.md ("Faux-candor pivot")'
+      url: https://tropes.fyi/
+      note: >-
+        Mechanizable core. tropes.fyi files this as "False Vulnerability". Judgement
+        remainder in ai-tells-register.faux-candor-remainder, because the catalog's
+        actual test is whether the vulnerability is risk-free, which no token
+        carries. The structure catalog's "Here's the thing" overlaps -- that form is
+        in ai-tells-structure.false-suspense-frames.
+
+  - id: intensifier-tics-core
+    name: Drop the unearned intensifier
+    kind: tokens
+    severity: error
+    message: "intensifier tic: {match} -- drop it; add the specific claim that would justify it"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    tokens:
+      - genuinely
+      - quietly excellent
+      - deeply
+      - fundamentally
+      - remarkably
+      - refreshingly
+      - surprisingly good
+      - genuinely useful
+      - deeply satisfying
+    ignore_case: true
+    fix: Delete the adverb and add the claim that would have justified it.
+    examples:
+      - bad: The API is genuinely well designed.
+        good: The API has four endpoints and one auth mode.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — register.md ("Intensifier tics")'
+      url: https://github.com/conorbronsdon/avoid-ai-writing
+      note: >-
+        Mechanizable core. tropes.fyi files these as "magic adverbs". `actually` is
+        deliberately OMITTED from the token list despite the catalog naming it: it is
+        a correct contrastive adverb in technical prose ("the flag actually reads the
+        parent"), and prose-inflation.intensifier already owns the measured degree
+        adverbs on the same reasoning. Judgement remainder in
+        ai-tells-register.intensifier-tics-remainder.
+
+  - id: corporate-analytic-filler-core
+    name: Delete the analysis wrapper and keep the noun
+    kind: tokens
+    severity: error
+    message: 'analytic filler: {match} -- delete the wrapper; keep the noun'
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    tokens:
+      - at its core
+      - it's worth noting
+      - it is worth noting
+      - worth noting that
+      - importantly
+      - more importantly
+      - nuanced
+      - lean into
+      - lean in
+      - at a high level
+      - the key insight is
+    ignore_case: true
+    fix: Delete the wrapper and keep the noun it packaged.
+    examples:
+      - bad: "It's worth noting that, at its core, the loader is a cache."
+        good: The loader caches resolved paths.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: "AI tells catalog — register.md (\"Corporate-analytic filler\")"
+      note: >-
+        Mechanizable core. `granular` is deliberately OMITTED even though the catalog
+        names it: the immutable historical record at
+        https://github.com/srobroek/slopvac/blob/18c37dcaf2d11ef43ab9cf4610cae0664e2644af/packages/slopvac-lint/docs/exclusions.md
+        records that upstream ai-tells.OverusedVocabulary was disabled partly for
+        flagging `granular`, which has an ordinary technical use.
+        The remainder was retired 2026-09-22 after adjudication showed 16 percent
+        precision. Overlaps upstream ai-tells.EmptyPadding, ai-tells.EmptyPaddingStacked,
+        ai-tells.FillerPhrases, and ai-tells.LabelAndExplain, all of which stay enabled.
+
+  - id: uniform-paragraph-mass
+    name: Vary paragraph length deliberately
+    kind: metric
+    severity: warning
+    message: "uniform paragraph mass: stdev of paragraph word count is {match} -- vary length deliberately"
+    scope: document
+    tiers:
+      strict: enforced
+      normal: advisory
+      relaxed: excluded
+    metric: paragraph_words_stdev
+    threshold: 12
+    comparison: lt
+    fix: Let one point take three paragraphs and the next one clause.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — register.md ("Uniform paragraph mass")'
+      url: https://gptzero.me/news/perplexity-and-burstiness-what-is-it/
+      note: >-
+        The catalog states the shape numerically -- "every paragraph three sentences
+        of 15-20 words" -- which makes it the one register tell that mechanises as a
+        document metric. Threshold 12 is INFERRED from that range (a corpus of
+        45-60-word paragraphs has a stdev near zero) and is NOT measured; calibrate
+        before enforcing outside strict. This is the burstiness counter-signal, and
+        it is also proposed in the immutable historical record at
+        https://github.com/srobroek/slopvac/blob/18c37dcaf2d11ef43ab9cf4610cae0664e2644af/packages/slopvac-lint/docs/counter-signals.md
+        as paragraph-length-dispersion -- the two are the same measurement, so ship one.
+
+  - id: sycophantic-meta-residue
+    name: Delete the approval residue and audit the surrounding text
+    kind: tokens
+    severity: error
+    message: "sycophancy residue: {match} -- delete it, then audit the surrounding text"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: enforced
+    tokens:
+      - great question
+      - you're absolutely right
+      - you are absolutely right
+      - that's a great point
+      - excellent question
+      - i'd be happy to
+      - happy to help
+      - certainly! here
+      - absolutely! here
+    ignore_case: true
+    fix: Delete the phrase, then re-read the surrounding prose, which came from the same session.
+    examples:
+      - bad: Great question! The loader reads the lockfile.
+        good: The loader reads the lockfile.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — register.md ("Sycophantic meta-residue")'
+      note: >-
+        Enforced at every tier for the same reason ai-residue.chat-leakage is: it is
+        session residue, never a register choice. Fully mechanizable as a token list,
+        so no judgement partner; the catalog's own fix names the audit step, which is
+        carried in `fix`. Overlaps upstream ai-tells.SycophancyMarkers,
+        ai-tells.AffirmativeFormulas (kept at error even for source comments in
+        .vale.ini), and ai-tells.ClosingPleasantries.
+
+  - id: figurative-verb-verdict-core
+    name: State the judgement literally
+    kind: tokens
+    severity: error
+    message: "figurative verdict: {match} -- state the judgement literally, with the observation that supports it"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    tokens:
+      - the point lands
+      - the argument holds
+      - stays quiet about
+      - punches above its weight
+      - earns its keep
+      - the criticism sticks
+      - the analogy holds
+      - carries the weight
+      - does the heavy lifting
+      - the claim survives
+    ignore_case: true
+    fix: State the judgement as a claim, with the observation that supports it.
+    examples:
+      - bad: The abstraction earns its keep.
+        good: The abstraction removes three near-duplicate functions.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — register.md ("Figurative-verb verdict")'
+      note: >-
+        Mechanizable core, as a literal token list. Distinctly 2026 register: the
+        catalog records that it SURVIVED the lexical patching that killed the
+        2023-24 adjective bands, which is why it is worth a token list even though
+        token lists decay. Upstream ships one rule per figurative verb --
+        ai-tells.FigurativeLands, FigurativeHolds, FigurativeQuiet, FigurativeCarries
+        and twelve more -- all of which stay enabled, so expect duplicates.
+        Judgement remainder in ai-tells-register.figurative-verb-verdict-remainder.
+
+  - id: urgency-inflation-core
+    name: Name what breaks, or drop the framing
+    kind: tokens
+    severity: error
+    message: "urgency inflation: {match} -- name what breaks if the reader ignores it, or drop the framing"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: enforced
+    tokens:
+      - cannot be overstated
+      - can't be overstated
+      - more important than ever
+      - at an inflection point
+      - in an increasingly complex world
+      - in today's fast-paced
+      - now more than ever
+      - the stakes have never been higher
+      - a critical juncture
+    ignore_case: true
+    fix: Name the consequence, or delete the framing.
+    examples:
+      - bad: The importance of the lockfile cannot be overstated.
+        good: Without the lockfile, a transitive minor bump breaks the build.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — register.md ("Urgency inflation")'
+      note: >-
+        Mechanizable core, enforced at every tier: .vale.ini already keeps upstream
+        ai-tells.UrgencyInflation at error even for source comments, so this port
+        inherits that disposition. Stakes asserted to substitute for consequence.
+        Judgement remainder in ai-tells-register.urgency-inflation-remainder.
+
+  - id: organic-consequence-core
+    name: Say the choice was made, and why
+    kind: tokens
+    severity: error
+    message: "organic-consequence framing: {match} -- say the choice was made, and who made it"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: enforced
+    tokens:
+      - falls out naturally
+      - falls out of
+      - emerges organically
+      - emerges naturally
+      - a natural consequence of
+      - naturally follows from
+      - comes for free
+      - happens by itself
+    ignore_case: true
+    fix: Name the person who chose it and the constraint that drove the choice.
+    examples:
+      - bad: The single-config design falls out naturally.
+        good: The maintainers chose one config file so there is one place to look.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — register.md ("Organic-consequence framing")'
+      note: >-
+        Mechanizable core, enforced at every tier because it erases the agent who
+        chose -- the same defect prose-agency.false-agency and
+        prose-agency.agentless-passive gate at error in every register. Upstream
+        ai-tells.OrganicConsequence covers this and stays enabled. Judgement
+        remainder in ai-tells-register.organic-consequence-remainder.
+
+  - id: anthropomorphised-justification-core
+    exceptions: [quotation]
+    name: State the measured property, not the desert
+    kind: tokens
+    severity: error
+    message: "anthropomorphised justification: {match} -- state the measured property"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    tokens:
+      - earns its keep
+      - pulls its weight
+      - load-bearing
+      - deserves a closer look
+      - settles the debate
+      - deserves better
+      - has earned
+      - proves its worth
+      - justifies itself
+    ignore_case: true
+    fix: State the measured property that would justify the claim.
+    examples:
+      - bad: The lookbehind is load-bearing.
+        good: Removing the lookbehind adds five false positives per README.
+    ai_signal: strong
+    ai_signal_source: measured
+    provenance:
+      source: 'AI tells catalog — register.md ("Anthropomorphised justification")'
+      note: >-
+        Mechanizable core. Upstream ai-tells.AnthropomorphicJustification covers
+        this and stays enabled. BROADER than the content-shape anthropomorphism
+        entry, which covers subjects ACTING and is mechanised as
+        prose-agency.anthropomorphism; this covers subjects DESERVING. Judgement
+        remainder in
+        ai-tells-register.anthropomorphised-justification-remainder.
+---
+id: ai-tells-formatting
+title: AI tells -- formatting and punctuation
+description: >-
+  Markup and punctuation tells. These decay slowly, but em-dash suppression
+  shipped in late-2025 frontier models, so ABSENCE proves nothing while density
+  still signals.
+weight: 1.0
+recommended_for: [consumer, internal, change-comms]
+rules:
+  - id: em-dash-density
+    name: Keep only the em dashes that mark a real aside
+    kind: metric
+    severity: warning
+    message: "dash density: {match} dashes per 1000 words -- most become commas, colons, or two sentences"
+    scope: document
+    tiers:
+      strict: enforced
+      normal: advisory
+      relaxed: excluded
+    metric: dash_per_1000_words
+    threshold: 6
+    comparison: gt
+    fix: Convert each dash that is not marking a real aside into a comma, a colon, or two sentences.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — formatting.md ("Em-dash density", "Hyphen-swap")'
+      url: https://techcrunch.com/2025/11/14/openai-says-its-fixed-chatgpts-em-dash-problem/
+      note: >-
+        The catalog's tell is DENSITY, not presence, and this is the metric form of
+        it. Deliberately counts the ASCII `--` form as well as U+2014/U+2013, which is
+        what makes it usable in a repo whose house style writes `--`: the catalog's
+        "Hyphen-swap" row says a find-and-replace on a tell is still the tell, and
+        the measured `--`-to-dash ratio in the source corpus is 6,743 to 2,124.
+        Threshold 6 per 1000 words is INFERRED from the catalog's "several dramatic
+        pivots per page" and is NOT measured -- calibrate before enforcing outside
+        strict. prose-format.no-unicode-dash bans the Unicode characters outright and
+        is the presence rule; this is the density rule, and they are complements.
+        https://github.com/srobroek/slopvac/blob/18c37dcaf2d11ef43ab9cf4610cae0664e2644af/packages/slopvac-lint/docs/exclusions.md
+        records why upstream ai-tells.EmDashUsage is disabled.
+
+  - id: curly-quotes
+    name: Normalise curly quotes to straight ones
+    kind: pattern
+    severity: warning
+    message: "curly quote: {match} -- normalise to a straight quote"
+    scope: raw
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: excluded
+    pattern: "[‘’“”]"
+    ignore_case: false
+    fix: Replace with the straight ASCII quote or apostrophe.
+    examples:
+      - bad: "the loader’s cache"
+        good: the loader's cache
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — formatting.md ("Curly quotes/apostrophes")'
+      note: >-
+        Fully mechanizable, so no judgement partner. The tell is conditional on
+        house style -- "in a repo that types straight ones" -- so relaxed excludes
+        it, and a project whose style is curly quotes must disable it rather than
+        fight it. Same shape as prose-format.no-unicode-dash, which the source repo
+        already gates at error, and `scope: raw` for the same reason: a pasted curly
+        apostrophe inside a code fence breaks the command it lands in.
+
+  - id: title-case-heading
+    name: Use sentence case in headings
+    kind: pattern
+    severity: warning
+    message: "title-case heading: {match} -- use sentence case unless house style says otherwise"
+    scope: heading
+    tiers:
+      strict: advisory
+      normal: advisory
+      relaxed: excluded
+    pattern: '^(?=(?:.*\b[A-Z][A-Za-z0-9]*(?:[-''’][A-Za-z0-9]+)*\b){2,})(?:(?:[A-Z][A-Za-z0-9]*(?:[-''’][A-Za-z0-9]+)*|[A-Z]{2,}|`[^`\n]+`|\d+(?:\.\d+)*|a|an|and|as|at|but|by|for|from|in|into|nor|of|on|or|the|to|up|via|with|without|your|you|is|are|was|were|than|[,:;.!?&()/+-])[,:;.!?)]*(?:[ \t]+|$))+$'
+    ignore_case: false
+    fix: Lower-case every word but the first and any proper noun.
+    examples:
+      - bad: Install The Plugin From Source
+        good: Install the plugin from source
+      - bad: Getting Started
+        good: Getting started
+      - bad: Table of Contents
+        good: Table of contents
+      - bad: "Step 1: Check Replication Lag"
+        good: "Step 1: check replication lag"
+      - good: Installation
+        bad: Quick Start Guide
+      - good: Using the `--json` flag
+        bad: Using The JSON Flag
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — formatting.md ("Title Case In Every Heading")'
+      note: >-
+        The catalog itself concedes the house-style escape ("unless house style says
+        otherwise"), so this is advisory everywhere and excluded at relaxed. The
+        pattern accepts a heading of two or more capitalised words, letting a closed
+        list of function words, all-caps initialisms, code spans, digits, and
+        punctuation through; it cannot distinguish a title-cased heading from one
+        that is mostly proper nouns ("Oh My Pi", "Claude Code"), which is why it
+        never reaches enforced. Recalibrated in the 2026-09-12 audit: the earlier
+        three-plain-words form matched 5 of 143 AI headings and 0 of 191 human; this
+        one matches 30 of 143 AI and 16 of 191 human, the human hits being proper
+        nouns.
+
+  - id: bold-spray
+    name: Bold at most the first definitional use
+    kind: metric
+    severity: warning
+    message: "bold spray: {match} bold spans per 1000 words -- bold at most first definitional use"
+    scope: document
+    tiers:
+      strict: enforced
+      normal: advisory
+      relaxed: excluded
+    metric: bold_spans_per_1000_words
+    threshold: 20
+    comparison: gt
+    fix: Keep bold on the first definitional use of a term and delete the rest.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — formatting.md ("Bold spray")'
+      note: >-
+        Density metric, matching the catalog's shape ("every occurrence of chosen
+        terms bolded"). Threshold 20 per 1000 words was set in the 2026-09-12 audit:
+        measured bold density was 2.64 per 1000 words on pre-2022 human prose, 6.32
+        on unguided model prose; the earlier threshold of 10 fired on 2 of 11 human
+        documents, 20 on none while still catching 2 of 17 model documents. The
+        catalog's "key takeaway" styling half is heading content, not bold density.
+
+  - id: inline-header-list
+    name: Convert a repeated bold-colon bullet run to prose or a table
+    kind: metric
+    severity: warning
+    message: "inline-header list: {match} consecutive bold-colon bullets -- prose, or a table with real columns"
+    scope: document
+    tiers:
+      strict: enforced
+      normal: advisory
+      relaxed: excluded
+    metric: consecutive_bold_colon_bullets
+    threshold: 4
+    comparison: gte
+    fix: Rewrite as prose, or as a table when there are real columns.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — formatting.md ("Inline-header list")'
+      note: >-
+        This is the mechanizable SHAPE half of two catalog entries: formatting.md's
+        "Inline-header list" and structure.md's "Bold-lead-in bullet symmetry". The
+        content half -- whether the bullets carry distinct substance -- is
+        ai-tells-structure.tricolon-abuse-remainder, and the document-level framing
+        judgement is ai-tells-register.over-formatting-reflex. Threshold 4 is
+        INFERRED from the structure catalog's "x 6" illustration; calibrate.
+
+  - id: heading-hierarchy
+    name: Fix a skipped heading level
+    kind: structure
+    severity: warning
+    message: "heading hierarchy: {match} -- fix the level; delete the rule before it"
+    scope: document
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: enforced
+    fix: Use the next level down, and delete any horizontal rule immediately before a heading.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — formatting.md ("Skipped heading levels; horizontal rules before headings")'
+      note: >-
+        kind=structure, because the check is block-level shape over the heading
+        sequence, not a regex over text: it needs the previous heading's level. Two
+        defects in one rule, matching the catalog row -- an H2 followed by an H4, and
+        a horizontal rule immediately preceding a heading. Enforced at every tier: a
+        skipped level breaks screen-reader navigation and every TOC generator, which
+        makes it an accessibility defect rather than a register preference. No
+        existing Vale rule covers it, ours or upstream.
+
+  - id: italicised-copula
+    name: Delete manufactured emphasis
+    kind: pattern
+    severity: warning
+    message: "italicised copula: {match} -- delete the emphasis; let word order carry the contrast"
+    scope: raw
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    pattern: '(?<![\w*])\*(?:is|are|was|were|not|the|do|does|did|can|will)\*(?![\w*])|(?<![\w_])_(?:is|are|was|were|not|the|do|does|did|can|will)_(?![\w_])'
+    ignore_case: true
+    fix: Delete the emphasis; rewrite so word order carries the contrast if it is real.
+    examples:
+      - bad: The loader *is* the cache.
+        good: The loader caches every resolved path.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — formatting.md ("Italicised copula for manufactured profundity")'
+      note: >-
+        Fully mechanizable: the tell is a closed set of function words under
+        emphasis. `scope: raw` because the marker characters are markdown syntax that
+        the prose parser strips. Upstream ai-tells.EmphaticCopula covers this and
+        stays enabled, so expect duplicates.
+        GO->PYTHON REGEX NOTE: uses two lookbehinds, unsupported by Go RE2; the
+        upstream rule must reach the same lines another way.
+
+  - id: cross-reference-signposting
+    name: Delete the cross-reference signpost
+    kind: tokens
+    severity: warning
+    message: "cross-reference signposting: {match} -- delete it; a doc with a TOC is not read linearly"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    tokens:
+      - as mentioned above
+      - as mentioned earlier
+      - as we'll see
+      - as we will see
+      - as noted earlier
+      - recall that
+      - as discussed earlier
+      - as stated previously
+      - we saw earlier
+    ignore_case: true
+    fix: Delete the signpost, or link the named section.
+    examples:
+      - bad: As mentioned above, the loader caches.
+        good: The loader caches every resolved path.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — formatting.md ("Cross-reference signposting")'
+      note: >-
+        Mechanizable as a token list, so no judgement partner. Complements
+        prose-craft.directional-ref, which owns the POSITION-dependent forms ("see
+        below", "the table above") as substitutions with named replacements; these are
+        the READING-ORDER forms, whose fix is deletion, not substitution. Upstream
+        ai-tells.RestatementMarkers and ai-tells.SelfReference overlap.
+
+  - id: emoji-list-markers
+    name: Delete emoji used as list markers
+    kind: pattern
+    severity: warning
+    message: "emoji list marker: {match} -- delete it; the list marker carries the structure"
+    scope: raw
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: enforced
+    pattern: '(?m)^[ \t]*[-*+][ \t]+[\U0001F300-\U0001FAFF☀-➿⬀-⯿]️?[ \t]'
+    ignore_case: false
+    fix: Delete the emoji; use a plain list marker.
+    examples:
+      - bad: "- \U0001F680 Install the plugin"
+        good: "- Install the plugin"
+      - good: "\U0001F680 Install the plugin"
+        bad: "* \U0001F4E6 Install the plugin"
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — formatting.md ("Emoji as list markers or in headings")'
+      note: >-
+        The list-marker half of the catalog row. The heading half is already
+        mechanised as prose-format.emoji-heading, which the source repo gates at
+        warning; this rule reaches the list position that `scope: heading` cannot
+        see. Same codepoint ranges, `scope: raw` because a list marker is markdown
+        syntax. The 2026-09-12 audit made the markdown list marker mandatory: the
+        optional form also matched an emoji opening a plain paragraph ("WARN
+        **Whoa there!**" in an error message), which is emoji residue but not a list
+        marker, and one such line in pre-2022 human prose.
+        GO->PYTHON: `\x{1F300}` rewritten as `\U0001F300`.
+---
+id: ai-tells-content-shape
+title: AI tells -- content shape
+description: >-
+  Defects in what the prose contains rather than how it is arranged: fabricated
+  citations, fake specificity, vaporware description, dilution, and rationale
+  nobody asked for.
+weight: 1.5
+recommended_for: [consumer, internal, change-comms]
+rules:
+  - id: fabricated-citations-core
+    name: Strip citation junk
+    kind: pattern
+    severity: error
+    message: "damaged citation: {match} -- verify the reference and strip the tracking junk"
+    scope: raw
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: enforced
+    pattern: "utm_source=|utm_medium=|utm_campaign=|[?&]fbclid=|[?&]gclid="
+    ignore_case: true
+    fix: Strip the tracking parameters from the URL.
+    examples:
+      - bad: https://example.com/docs?utm_source=chatgpt.com
+        good: https://example.com/docs
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — content-shape.md ("Fabricated or damaged citations")'
+      url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+      note: >-
+        Mechanizable core, narrowed to the ONE checkable slice: tracking junk in a
+        pasted URL. The assistant-artifact half of the same catalog row (`oaicite`,
+        `contentReference`, `[cite: 1]`, `grok_card`) is already mechanised inside
+        ai-residue.chat-leakage, so it is not duplicated here. Judgement remainder in
+        ai-tells-content-shape.fabricated-citations-remainder covers what a pattern
+        can never do -- resolve the DOI.
+
+  - id: fake-specificity
+    name: Give the number or drop the quantifier
+    kind: pattern
+    severity: error
+    message: "fake specificity: {match} -- give the number or drop the quantifier"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: enforced
+    pattern: '\b(?:over|more than|upwards of|nearly|almost)\s+\d+\+|\b\d+\+\s+(?:different\s+)?(?!(?:to|of|and|or|the|a|an|is|are|was|were|for|in|on|at|by)\b)\w{3,}|\ba wide range of\b|\ba broad range of\b|\ba host of\b'
+    ignore_case: true
+    fix: Give the count, or delete the quantifier.
+    examples:
+      - bad: over 100+ integrations
+        good: 137 integrations
+      - bad: a wide range of formats
+        good: Markdown, MDX, and reStructuredText
+      - bad: 500+ integrations
+        good: Python 3.8+ and 3.9+ are supported
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — content-shape.md ("Fake specificity")'
+      note: >-
+        The catalog names four forms: "over 100+", "countless", "numerous", "a wide
+        range of". The middle two are already mechanised in
+        prose-inflation.vague-quantifier at WARNING on a measured base rate of 9.9
+        hits per 10k human-written words, so they are deliberately NOT repeated here.
+        This rule carries only the forms that rule does not reach, and it is at error
+        because "over 100+" is a self-contradicting construction rather than a
+        register choice. Split as core-only: the residual judgement is
+        prose-inflation.vague-quantifier's own message ("give the count").
+
+  - id: adjective-per-noun-spray
+    name: Cut decorative modifiers
+    kind: metric
+    severity: warning
+    message: "adjective spray: {match} adjectives per noun -- keep the ones that carry load"
+    scope: document
+    tiers:
+      strict: enforced
+      normal: advisory
+      relaxed: excluded
+    metric: adjectives_per_noun
+    threshold: 0.5
+    comparison: gt
+    fix: Keep adjectives that change what the reader does; cut decoration.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — content-shape.md ("Adjective-per-noun spray")'
+      note: >-
+        The catalog states this as a RATIO ("every noun wears a modifier"), which is
+        why it converts to a metric rather than a pattern. Threshold 0.5 is INFERRED
+        from that phrasing (one adjective per two nouns) and is NOT measured;
+        calibrate before enforcing outside strict. Needs a POS tagger, which the
+        engine does not yet have -- the same gap that blocks
+        prose-craft.plural-abbreviation. The catalog's own guidance names the keep
+        test: "destructive" and "reversible" carry load.
+
+  - id: superficial-ing-analysis
+    name: State the analysis as a fact or delete it
+    kind: pattern
+    severity: error
+    message: "superficial -ing analysis: {match} -- state it as a fact, or delete it"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    pattern: ',\s+(?:highlighting|underscoring|emphasi[sz]ing|ensuring|showcasing|demonstrating|reflecting|illustrating|reinforcing|signalling|signaling|making it|allowing for|paving the way|cementing|solidifying)\b'
+    ignore_case: true
+    fix: State the claim as its own sentence, or delete the clause.
+    examples:
+      - bad: The gate reads one config file, ensuring reliability.
+        good: The gate reads one config file. A second file is ignored.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — content-shape.md ("Superficial -ing analysis")'
+      note: >-
+        Fully mechanizable as a trailing-participle frame, so no judgement partner:
+        the catalog's own test -- "either the analysis is a fact (state it as one) or
+        it is air" -- is answered by making the writer promote the clause to a
+        sentence. Upstream ai-tells.ParticipialPadding covers this and stays enabled.
+
+  - id: durable-vocabulary-habits
+    exceptions: [quotation]
+    name: Use the concrete verb
+    kind: substitution
+    severity: warning
+    message: "copula avoidance: use '{replacement}' instead of '{match}'"
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: advisory
+      relaxed: excluded
+    ignore_case: true
+    substitutions:
+      '\bserves as\b': is
+      '\bstands as\b': is
+      '\brepresents\b': is
+      '\bacts as\b': is
+      '\bboasts\b': has
+      '\boffers(?=\s+(?:a|an|the|you|\d)\b)': has
+      '\bfeatures(?=\s+(?:a|an|the|\d)\b)': has
+      '\bis designed to\b': (write what it does)
+      '\bplays a (?:vital|key|crucial|critical|central|pivotal) role\b': (name the effect)
+      '\ba testament to\b': (state the measurement)
+      '\bunderscores the importance of\b': (state the consequence)
+    fix: Replace with the concrete verb or noun.
+    examples:
+      - bad: The loader serves as the cache.
+        good: The loader is the cache.
+      - bad: The flag is designed to skip fences.
+        good: The flag skips fences.
+      - bad: The crate features a typed header struct.
+        good: The crate has a typed header struct.
+      - good: Supported features are listed below.
+        bad: The CLI offers a dry-run mode.
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: 'AI tells catalog — content-shape.md ("Durable vocabulary habits")'
+      note: >-
+        The catalog groups four SHAPES, not marker words, and three of them convert
+        as substitutions: copula avoidance, ability framing, and significance
+        inflation. The fourth -- textbook connectors opening consecutive sentences
+        (`moreover`, `furthermore`) -- is a POSITION-and-adjacency claim, so it is
+        carried separately as ai-tells-content-shape.textbook-connector-runs. The
+        `allows you to` half of ability framing is already mechanised in
+        prose-agency.false-agency and is deliberately not repeated. Three
+        replacement values are parenthetical instructions rather than literal
+        swaps, because the catalog's fix names an operation, not a word.
+        Upstream ai-tells.ServesAsDodge overlaps the copula band and stays enabled.
+---
+id: ai-tells-agentic
+title: AI tells -- agentic slogan formulae
+description: >-
+  The formulae an agent reaches for when it has to name a section and has no fact
+  to name it with: a universal claim about a whole class, standing in for a title.
+  The shape is the tell, not the vocabulary, so these rules match syntax and a
+  rewritten slogan does not escape by swapping words.
+weight: 1.5
+recommended_for: [consumer, internal, change-comms]
+rules:
+  - id: formulaic-universal-heading
+    name: Replace a universal slogan with a title
+    kind: pattern
+    severity: warning
+    message: "universal slogan: {match} -- title it with a noun phrase, or state one scoped fact"
+    scope: paragraph
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: excluded
+    pattern: '^every\s+[\w-]+\s+(?:is|are|was|were|has|have|does|do|can|cannot|will|would|should|must|[a-z][\w-]*(?<!s)s)(?:\s+[\w-]+){2,8}$'
+    ignore_case: true
+    fix: Name the section with a noun phrase, or scope the claim and state it as a sentence.
+    examples:
+      - bad: Every Number Traces To A Record
+        good: Every number in the ledger traces to a source record.
+        note: >-
+          The rewrite scopes the subject with a prepositional phrase, so the
+          predicate no longer sits against the bare noun. The loader proves the
+          non-match, which is the body invariant this rule must never claim.
+      - bad: Every Change Tells A Story
+        good: Every change requires a changelog entry.
+      - bad: Every Request Finds Its Way
+        good: Request routing
+    ai_signal: weak
+    ai_signal_source: catalog
+    provenance:
+      source: retired review guidance ("Read the headings alone, in order")
+      note: >-
+        Three shape conditions carry this rule, and each one alone is what keeps a
+        real invariant out of it. The predicate must sit IMMEDIATELY against the bare
+        subject noun, so a scoped invariant is not a match ("Every request TO THIS
+        ENDPOINT requires authentication", "Every file IN THIS DIRECTORY contains a
+        header"). The complement must be at least two words, so a terse invariant with
+        a one-word object is not a match ("Every request requires authentication").
+        And the match runs to the end of the block through word characters only, so
+        any terminal punctuation excludes it -- a heading carries none, a body
+        sentence does. Together they select the title-shaped universal claim and leave
+        the class invariant, which is the one construction "every" is genuinely for.
+        `scope: paragraph`, not `heading`: the native engine's paragraph scope covers
+        every rendered block INCLUDING headings, list items, and quotes, whereas
+        heading scope compiles to a Vale `heading` payload and Vale then owns the
+        rule, leaving it unchecked under `--no-vale`. See
+        compile_vale.PARAGRAPH_SCOPE_REASON.
+        The comma-joined pair form is prose-scope.formulaic-subject-verb-slogan; the
+        judgement remainder for a slogan carrying no fixed frame is
+        ai-tells-content-shape.epigram-closer-remainder.

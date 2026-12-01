@@ -1,0 +1,13 @@
+interface:
+  display_name: Implementation Contract Compiler
+  short_description: Turn a locked outline into a repo-grounded build contract before
+    coding.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

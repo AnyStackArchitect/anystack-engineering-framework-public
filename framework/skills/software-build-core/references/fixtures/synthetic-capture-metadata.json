@@ -1,0 +1,10 @@
+{
+  "fixture": "SYNTHETIC ONLY",
+  "capture_location": "synthetic SPAN on sw0 port 3; example only",
+  "capture_start_utc": "2026-01-15T15:00:01Z",
+  "capture_end_utc": "2026-01-15T15:00:01.020Z",
+  "interface_dropped_packets": 17,
+  "upstream_loss_unknown": true,
+  "capture_stops_before_application_exchange": true,
+  "note": "Loss count is synthetic metadata and not inferred from PCAP frames."
+}

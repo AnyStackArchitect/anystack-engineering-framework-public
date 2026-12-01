@@ -1,0 +1,376 @@
+id: prose-discipline
+title: Prose discipline
+description: Referential consistency, sentence load, and constructions that hide the verb or the claim.
+weight: 1.5
+recommended_for: [consumer, reference, internal]
+max_per_100_words:
+  strict: 0.4
+  normal: 0.8
+  relaxed: 2.0
+rules:
+  # --- Synonym rotation -----------------------------------------------------
+  # Mechanically this can only detect that two competing terms BOTH appear; it
+  # cannot tell a deliberate distinction ("the user authenticates, the client
+  # retries") from careless rotation. So the pattern rule reports co-occurrence
+  # and the judgement rule decides.
+  - id: frozen-verb
+    name: Put the action in the verb
+    kind: pattern
+    severity: error
+    message: >-
+      "{match}" freezes the action in a noun. Use the plain verb.
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    # A general-purpose verb followed by an optional article and a nominalized
+    # action noun. The suffix list is what makes this precise: without it the
+    # pattern fires on every "make a copy" and "take a branch".
+    pattern: '(?<![\w-])(?:perform|conduct|carry out|undertake|execute|make|do|give|provide|effect|achieve|obtain|initiate|facilitate|implement)(?:s|ed|ing)?\s+(?:a|an|the)?\s*\w{4,}(?:tion|sion|ment|ance|ence|ysis|ision|ation)(?![\w-])'
+    ignore_case: true
+    exceptions:
+      - identifier-fidelity
+      - quotation
+      - code-span
+      - legal-force
+      - api-name
+    allowlist:
+      - make a decision about
+      - implementation
+    examples:
+      - bad: The runner performs an analysis of the coverage report.
+        good: The runner analyzes the coverage report.
+      - bad: Conduct an investigation of the failing shard.
+        good: Investigate the failing shard.
+      - bad: The hook provides validation of the payload.
+        good: The hook validates the payload.
+    ai_signal: none
+    ai_signal_source: unmeasured
+    provenance:
+      source: ASD-STE100
+      ste_ref: "9:3.7"
+      orwell_ref: cut-what-cuts
+      note: >-
+        Both sources name this. Orwell's operators-or-verbal-false-limbs
+        paragraph calls the pattern "the elimination of simple verbs"; the
+        specification requires a verb for an action. Overlaps
+        orwell-voice.passive-voice on sentences that are both passive and
+        frozen, which is correct: they carry two defects and the fix differs.
+    fix: >-
+      Promote the noun to a finite verb and delete the general-purpose verb and
+      its article.
+
+  # --- Run-on sentences -----------------------------------------------------
+  # Distinct from the word-count cap: a 24-word sentence can be four ideas and a
+  # 30-word one can be a single clean list. This counts CLAUSE BOUNDARIES, which
+  # is what a reader actually pays for.
+  - id: run-on
+    name: Split the run-on
+    kind: metric
+    severity: warning
+    message: >-
+      This sentence stitches {match} independent ideas together; the limit is
+      {replacement}. Split it.
+    scope: sentence
+    metric: clause_boundaries
+    threshold: 3
+    comparison: gt
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    exceptions:
+      - quotation
+      - code-span
+      - vertical-list
+      - legal-force
+    examples:
+      - bad: >-
+          The parser reads the file, and it normalizes the paths; then it emits
+          the report, but it skips any entry that fails validation, which the
+          caller must handle separately.
+        good: >-
+          The parser reads the file and normalizes the paths. It emits the
+          report and skips any entry that fails validation. The caller handles
+          those separately.
+    ai_signal: none
+    ai_signal_source: unmeasured
+    provenance:
+      source: ASD-STE100
+      ste_ref: "9:4.1"
+      note: >-
+        Counts coordinating conjunctions, semicolons, dashes used as clause
+        joins, and non-restrictive "which" clauses, rather than words. A
+        sentence under the word cap can still carry four ideas, and that is the
+        defect a reader feels. Threshold 3 permits a compound sentence with a
+        trailing qualifier and rejects the fourth stitch.
+    fix: Split at the clause boundary that carries the least shared context.
+
+  # --- Phrasal verbs --------------------------------------------------------
+  # A closed list of the ones that are pure register, each with the plain verb.
+  # Deliberately NOT a general -up/-out/-into pattern: "set up", "log in", and
+  # "check out" are the correct names of real operations, and a general pattern
+  # would fire on all of them.
+  - id: phrasal-verb
+    name: Use the plain verb
+    kind: substitution
+    severity: warning
+    message: 'Use "{replacement}" rather than "{match}".'
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    substitutions:
+      '\bspin(?:s|ning)? up\b': start
+      '\bspun up\b': started
+      '\bspin(?:s|ning)? down\b': stop
+      '\bstand(?:s|ing)? up\b': deploy
+      '\bstood up\b': deployed
+      '\breach(?:es|ing)? out\b': ask
+      '\breached out\b': asked
+      '\bdive(?:s|d)? into\b': examine
+      '\bdiving into\b': examining
+      '\bdig(?:s|ging)? into\b': examine
+      '\bkick(?:s|ing)? off\b': start
+      '\bkicked off\b': started
+      '\bcircle back\b': return to this
+      '\bcircling back\b': returning to this
+      '\bdrill(?:s|ing)? down\b': examine in detail
+      '\bramp(?:s|ing)? up\b': increase
+      '\bramped up\b': increased
+      '\bsurface(?:s|d)? up\b': report
+      '\bbubble(?:s|d)? up\b': propagate
+      '\bloop(?:s|ing)? in\b': include
+      '\blooped in\b': included
+      '\btouch base\b': speak
+      '\bdouble(?:s|d)? down on\b': commit to
+      '\bunpack(?:s|ing)?\b': explain
+      '\blean(?:s|ing)? into\b': prioritize
+      '\blevel(?:s|ling|ing)? up\b': improve
+      '\bwind(?:s|ing)? down\b': stop
+      '\bsun ?set(?:s|ting)?\b': withdraw
+    ignore_case: true
+    exceptions:
+      - identifier-fidelity
+      - quotation
+      - code-span
+      - api-name
+      - ui-label
+    allowlist:
+      - set up
+      - sets up
+      - setup
+      - log in
+      - logs in
+      - login
+      - check out
+      - checks out
+      - checkout
+      - roll back
+      - rolls back
+      - rollback
+      - fall back
+      - falls back
+      - fallback
+      - back up
+      - backs up
+      - backup
+      - clean up
+      - cleans up
+      - cleanup
+      - shut down
+      - shuts down
+      - shutdown
+      - opt in
+      - opts in
+      - opt out
+      - build up
+      - tear down
+      - teardown
+    examples:
+      - bad: Spin up a replica before you migrate.
+        good: Start a replica before you migrate.
+      - bad: We reached out to the maintainers.
+        good: We asked the maintainers.
+      - bad: This section unpacks the retry logic.
+        good: This section explains the retry logic.
+    ai_signal: none
+    ai_signal_source: unmeasured
+    provenance:
+      source: ASD-STE100
+      ste_ref: "9:3.5"
+      note: >-
+        A closed list, not a general -up/-out pattern. `set up`, `log in`,
+        `check out`, `roll back`, and `shut down` are the correct names of real
+        operations, and a suffix pattern would report every one of them. The
+        allowlist is the load-bearing half of this rule.
+    fix: Replace with the plain verb the list names.
+
+  # --- Marketing register ---------------------------------------------------
+  # The mechanical half is a token list. The judgement half is what the tokens
+  # cannot reach: a document with no banned adjective can still be marketing
+  # copy, because the register lives in the claim shape, not the word.
+  - id: marketing-lexicon
+    name: Cut the marketing adjective
+    kind: tokens
+    severity: warning
+    message: '"{match}" is sales register. State the measurable fact instead.'
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    # Kept separate from orwell.unsupported-evaluative: that rule holds the
+    # words that evaluate WITHOUT evidence, these are the words that belong to
+    # advertising whatever evidence exists. `blazing fast` with a benchmark is
+    # still the wrong register for reference material.
+    tokens:
+      - effortless
+      - effortlessly
+      - turnkey
+      - best-in-class
+      - game-changing
+      - revolutionary
+      - next-generation
+      - supercharge
+      - supercharged
+      - unleash
+      - unleashes
+      - empower
+      - empowers
+      - delightful
+      - magical
+      - beautifully
+      - stunning
+      - unparalleled
+      - unmatched
+      - premier
+      - first-class
+      - top-tier
+      - hassle-free
+      - pain-free
+      - zero-effort
+      - future-proof
+      - bulletproof
+      - rock-solid
+      - blazing
+      - buttery smooth
+      - dead simple
+      - insanely fast
+      - ridiculously easy
+    ignore_case: true
+    exceptions:
+      - quotation
+      - identifier-fidelity
+      - landing-page
+      - api-name
+    examples:
+      - bad: A turnkey, future-proof deployment story.
+        good: Deploys with one command; supported on Kubernetes 1.28 and later.
+    ai_signal: none
+    ai_signal_source: unmeasured
+    provenance:
+      source: prose-inflation
+      note: >-
+        Distinct from orwell.unsupported-evaluative by test rather than by
+        taste: that rule asks whether evidence is present, this one asks whether
+        the word belongs to advertising at all. `bulletproof` fails even with a
+        benchmark beside it.
+    fix: Delete the adjective and state what the reader can measure.
+
+  # --- Run-on, judgement half -----------------------------------------------
+  # Clause counting is a proxy, not the defect. A sentence can carry four clauses
+  # and read cleanly when they share a subject and run in sequence, and it can
+  # carry two and be unreadable when they hold unrelated ideas. Only a reader
+  # decides which, so the metric finds candidates and this decides.
+  - id: bidirectional-hedge
+    name: Do not hedge both ways
+    kind: pattern
+    severity: warning
+    message: >-
+      "{match}" hedges in both directions, so the two halves cancel. State which
+      one the evidence supports.
+    scope: sentence
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    # A hedged claim followed by a hedged counter-claim in the same sentence. This
+    # is the mechanizable core of hedged-into-uselessness: the shape is visible
+    # even when the ratio across the document is not.
+    pattern: '(?:may|might|could|can|should|tends? to|is likely to)\s+\w+[^.!?]{0,80}?(?:,\s*)?(?:but|though|although|however|while|whereas|yet)\s+[^.!?]{0,40}?(?:may|might|could|can|also|equally|sometimes)\b'
+    ignore_case: true
+    exceptions:
+      - genuine-uncertainty
+      - measured-variance
+      - quotation
+      - legal-force
+      - safety-critical
+    examples:
+      - bad: >-
+          The cache may improve response time, though it might also increase
+          memory use.
+        good: >-
+          The cache cuts median response time by 40% and holds 200 MB per 10,000
+          entries.
+      - bad: Batching can reduce cost, but it may equally add latency.
+        good: Batching cuts cost by 30% and adds 15 ms of latency.
+    ai_signal: none
+    ai_signal_source: unmeasured
+    provenance:
+      source: Orwell 1946
+      orwell_ref: cut-what-cuts
+      note: >-
+        The mechanizable core of hedged-into-uselessness. Reports the shape; the
+        judgement rule decides whether the uncertainty behind it is real.
+    fix: >-
+      Keep the direction the evidence supports and state its magnitude. Where both
+      hold, give both numbers rather than both hedges.
+
+  - id: hedged-hedge
+    name: One hedge or none
+    kind: pattern
+    severity: warning
+    message: >-
+      "{match}" hedges a hedge. Keep at most one, or state the claim plainly.
+    scope: prose
+    tiers:
+      strict: enforced
+      normal: enforced
+      relaxed: advisory
+    # Distinct from prose-inflation.hedge-stack, which matches a modal followed by
+    # an adverb. This catches a hedge wrapped around a VAGUE QUANTIFIER, which is
+    # the commoner generated shape: "help reduce some of", "in certain cases".
+    pattern: '(?<![\w-])(?:may|might|could|can|should|would)\s+(?:\w+\s+)?(?:help(?:s)?\s+(?:to\s+)?|serve\s+to\s+|work\s+to\s+|tend\s+to\s+)?\w+\s+(?:some|certain|various|several|many|most)\s+(?:of\s+)?(?:the\s+)?\w+|(?<![\w-])in\s+(?:some|certain|many|most)\s+cases?(?![\w-])'
+    ignore_case: true
+    exceptions:
+      - genuine-uncertainty
+      - measured-variance
+      - quotation
+      - legal-force
+    examples:
+      - bad: This could potentially help reduce some of the noise in certain cases.
+        good: This removes the 12 findings that fired on code comments.
+      - bad: The flag may help avoid certain failures.
+        good: The flag skips the retry path, so a 429 fails immediately.
+    ai_signal: none
+    ai_signal_source: unmeasured
+    provenance:
+      source: Orwell 1946
+      orwell_ref: cut-what-cuts
+      note: >-
+        Separate from prose-inflation.hedge-stack: that rule matches modal plus
+        adverb ("may possibly"), this one matches a modal wrapped around a vague
+        quantifier ("may help reduce some of the"), which no adverb appears in.
+    fix: >-
+      Delete the hedging verbs and the quantifier, then name what actually
+      changes.
+
+  # --- Bare quantifiers: the class no pattern can reach ----------------------
+  # `most`, `some`, `many`, `often`, and `usually` are the commonest evasion in
+  # generated prose AND ordinary correct English. Wikipedia's own qualifier is the
+  # test -- "quantifiers such as many, WHEN QUANTIFIABLE MEASURES COULD BE
+  # PROVIDED" -- and whether the figure was available is not in the text. So this
+  # is judgement, and the token list stays out of the lexical rules.

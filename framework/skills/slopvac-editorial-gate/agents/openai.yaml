@@ -1,0 +1,12 @@
+interface:
+  display_name: SlopVac Editorial Gate
+  short_description: Run SlopVac, review prose findings, and verify coverage
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

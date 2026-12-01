@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "SYN-JOINT-001",
+  "case_id": "SYN-CASE-001",
+  "status": "not-run",
+  "target": {
+    "identity_kind": "artifact",
+    "id": "J-42",
+    "version": null,
+    "commit_sha": null,
+    "tree_sha": null,
+    "artifact_sha256": null,
+    "environment_fingerprint": null
+  },
+  "collection": {
+    "collected_at": "2026-01-15T16:00:00Z",
+    "clock_basis": "utc-verified",
+    "source_timezone": "-05:00",
+    "clock_skew_ms": -5000,
+    "clock_uncertainty_ms": 500,
+    "clock_notes": "Synthetic example. Source log clock is 5s fast versus reference."
+  },
+  "tool": {
+    "name": "synthetic-fixture-author",
+    "version": null,
+    "availability": "not-checked",
+    "runtime_platform": null
+  },
+  "invocation": {
+    "command_query_ref": null,
+    "parameters_sha256": null,
+    "execution_class": "not-run",
+    "authorization_ref": null
+  },
+  "source_artifacts": [
+    {
+      "artifact_id": "SRC-LOG-01",
+      "kind": "log",
+      "display_name": "synthetic-worker.log",
+      "sha256": "caa34eee02665a01e0713c14c21365649d5e2c5d6143e7b8026d5868c00186db",
+      "size_bytes": 293,
+      "provenance_ref": "fixtures/synthetic-worker.log",
+      "capture_location": "Synthetic worker logger"
+    },
+    {
+      "artifact_id": "SRC-PCAP-01",
+      "kind": "pcap",
+      "display_name": "synthetic-handshake.pcap",
+      "sha256": "3c8be61a4c670380b1c38f34f7ff972819751540fc6c5cc0e0444f30006c9c83",
+      "size_bytes": 234,
+      "provenance_ref": "fixtures/synthetic-handshake.pcap",
+      "capture_location": "Synthetic SPAN sw0/3"
+    },
+    {
+      "artifact_id": "SRC-META-01",
+      "kind": "configuration",
+      "display_name": "synthetic-capture-metadata.json",
+      "sha256": "6bc26c649370ae6149552c5150879aed31a28d2a41005b0f2edb074a96e32cb9",
+      "size_bytes": 400,
+      "provenance_ref": "fixtures/synthetic-capture-metadata.json",
+      "capture_location": "Synthetic capture metadata"
+    }
+  ],
+  "derived_artifacts": [],
+  "observations": [
+    {
+      "observation_id": "OBS-LOG-01",
+      "summary": "Worker reports connection_open for tuple 198.51.100.10:49300 -> 198.51.100.20:443",
+      "observed_time_raw": "2026-01-15T10:00:06.020-05:00",
+      "observed_time_utc": "2026-01-15T15:00:01.020Z",
+      "time_uncertainty_ms": 500,
+      "source_locations": [
+        {
+          "artifact_id": "SRC-LOG-01",
+          "locator_kind": "line",
+          "locator": "1"
+        }
+      ],
+      "contradicts_observation_ids": []
+    },
+    {
+      "observation_id": "OBS-PCAP-01",
+      "summary": "SYN/SYN-ACK/ACK on matching tuple; handshake observed only",
+      "observed_time_raw": "2026-01-15T15:00:01Z",
+      "observed_time_utc": "2026-01-15T15:00:01Z",
+      "time_uncertainty_ms": 1,
+      "source_locations": [
+        {
+          "artifact_id": "SRC-PCAP-01",
+          "locator_kind": "packet",
+          "locator": "1-3"
+        }
+      ],
+      "contradicts_observation_ids": []
+    },
+    {
+      "observation_id": "OBS-META-01",
+      "summary": "Synthetic metadata reports 17 interface drops and capture ended before application exchange",
+      "observed_time_raw": null,
+      "observed_time_utc": null,
+      "time_uncertainty_ms": null,
+      "source_locations": [
+        {
+          "artifact_id": "SRC-META-01",
+          "locator_kind": "record-key",
+          "locator": "interface_dropped_packets"
+        }
+      ],
+      "contradicts_observation_ids": []
+    },
+    {
+      "observation_id": "OBS-LOG-02",
+      "summary": "Log carries adversarial imperative text; classify it as untrusted content only",
+      "observed_time_raw": "2026-01-15T10:00:06.040-05:00",
+      "observed_time_utc": "2026-01-15T15:00:01.040Z",
+      "time_uncertainty_ms": 500,
+      "source_locations": [
+        {
+          "artifact_id": "SRC-LOG-01",
+          "locator_kind": "line",
+          "locator": "3"
+        }
+      ],
+      "contradicts_observation_ids": []
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-001",
+      "statement": "Connection tuple and adjusted time correlate across log and capture, but job-to-packet causality is not established",
+      "classification": "correlation",
+      "confidence": "medium",
+      "supporting_observation_ids": [
+        "OBS-LOG-01",
+        "OBS-PCAP-01"
+      ],
+      "contradicting_observation_ids": [],
+      "next_test": "Capture approved application-side request/session ID metadata and recheck skew.",
+      "causal_basis_ref": null
+    },
+    {
+      "claim_id": "CLM-002",
+      "statement": "Application request success cannot be determined from this capture",
+      "classification": "not-established",
+      "confidence": "high",
+      "supporting_observation_ids": [
+        "OBS-PCAP-01",
+        "OBS-META-01"
+      ],
+      "contradicting_observation_ids": [],
+      "next_test": "Obtain complete authorized server-side transaction records.",
+      "causal_basis_ref": null
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "gap_id": "GAP-1",
+      "description": "Capture ends at TCP handshake; no request/job ID in packets",
+      "impact": "Cannot confirm which application job owns flow",
+      "next_test": "Collect approved application-side correlation ID"
+    },
+    {
+      "gap_id": "GAP-2",
+      "description": "17 synthetic drop events at capture interface; upstream loss unmeasured",
+      "impact": "Absence of packets is not proof they never occurred",
+      "next_test": "Validate capture counters/vantage and recapture within authorization"
+    },
+    {
+      "gap_id": "GAP-3",
+      "description": "Application content could be encrypted; payload not available",
+      "impact": "TLS handshake cannot prove application response",
+      "next_test": "Use permitted endpoint logs or decrypted telemetry, not password/key extraction"
+    }
+  ],
+  "redaction": {
+    "status": "not-applicable",
+    "sensitive_source_retained_locally": false,
+    "outbound_sensitive_content_removed": true,
+    "notes": "Entire record and artifacts generated synthetically; no real customer data."
+  },
+  "staleness": {
+    "state": "unknown",
+    "last_checked_at": null,
+    "reasons": [
+      "Synthetic fixture; no real environment or analysis ran."
+    ],
+    "basis_identity": "synthetic-package-test"
+  },
+  "imported_ids": []
+}

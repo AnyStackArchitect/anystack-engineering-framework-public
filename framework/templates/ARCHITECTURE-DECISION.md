@@ -1,0 +1,11 @@
+# Architecture decision record
+- ID / status / decision owner / date:
+- Context and required outcome:
+- Constraints and evidence:
+- Options (including retain current behavior):
+- Tradeoffs, reversibility, migration/security and operational implications:
+- Selected option and rationale:
+- Invariants and explicit non-goals:
+- Validation and falsification criteria:
+- Open uncertainties and follow-up:
+- User approval/reference:

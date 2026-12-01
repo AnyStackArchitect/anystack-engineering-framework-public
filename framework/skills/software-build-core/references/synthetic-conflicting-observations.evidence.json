@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "SYN-CONFLICT-004",
+  "case_id": "SYN-CASE-CONFLICT",
+  "status": "not-run",
+  "target": {
+    "identity_kind": "artifact",
+    "id": "J-42",
+    "version": null,
+    "commit_sha": null,
+    "tree_sha": null,
+    "artifact_sha256": null,
+    "environment_fingerprint": null
+  },
+  "collection": {
+    "collected_at": "2026-01-15T16:00:00Z",
+    "clock_basis": "utc-verified",
+    "source_timezone": "UTC",
+    "clock_skew_ms": null,
+    "clock_uncertainty_ms": null,
+    "clock_notes": "Synthetic example. Source log clock is 5s fast versus reference."
+  },
+  "tool": {
+    "name": "synthetic-fixture-author",
+    "version": null,
+    "availability": "not-checked",
+    "runtime_platform": null
+  },
+  "invocation": {
+    "command_query_ref": null,
+    "parameters_sha256": null,
+    "execution_class": "not-run",
+    "authorization_ref": null
+  },
+  "source_artifacts": [
+    {
+      "artifact_id": "SRC-MONITOR-01",
+      "kind": "log",
+      "display_name": "synthetic-conflicting-monitor.log",
+      "sha256": "efc70f06bad45943a700abf1adf9c869e37ee695372c676327658c2931dbb45e",
+      "size_bytes": 112,
+      "provenance_ref": "fixtures/synthetic-conflicting-monitor.log",
+      "capture_location": "Synthetic monitor A and B"
+    }
+  ],
+  "derived_artifacts": [],
+  "observations": [
+    {
+      "observation_id": "OBS-A",
+      "summary": "Monitor A reports success",
+      "observed_time_raw": "2026-01-15T15:00:02Z",
+      "observed_time_utc": "2026-01-15T15:00:02Z",
+      "time_uncertainty_ms": 1000,
+      "source_locations": [
+        {
+          "artifact_id": "SRC-MONITOR-01",
+          "locator_kind": "line",
+          "locator": "1"
+        }
+      ],
+      "contradicts_observation_ids": [
+        "OBS-B"
+      ]
+    },
+    {
+      "observation_id": "OBS-B",
+      "summary": "Monitor B reports failure",
+      "observed_time_raw": "2026-01-15T15:00:02Z",
+      "observed_time_utc": "2026-01-15T15:00:02Z",
+      "time_uncertainty_ms": 1000,
+      "source_locations": [
+        {
+          "artifact_id": "SRC-MONITOR-01",
+          "locator_kind": "line",
+          "locator": "2"
+        }
+      ],
+      "contradicts_observation_ids": [
+        "OBS-A"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-CONFLICT",
+      "statement": "Job outcome remains unresolved; neither monitor is privileged by recency",
+      "classification": "hypothesis",
+      "confidence": "low",
+      "supporting_observation_ids": [
+        "OBS-A"
+      ],
+      "contradicting_observation_ids": [
+        "OBS-B"
+      ],
+      "next_test": "Compare underlying transactional success criterion and logger clock sources",
+      "causal_basis_ref": null
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "gap_id": "GAP-MON",
+      "description": "Monitor semantics and outcome definition absent",
+      "impact": "Conflicting state cannot be resolved",
+      "next_test": "Obtain monitor definitions and service-level completion evidence"
+    }
+  ],
+  "redaction": {
+    "status": "not-applicable",
+    "sensitive_source_retained_locally": false,
+    "outbound_sensitive_content_removed": true,
+    "notes": "Entire record and artifacts generated synthetically; no real customer data."
+  },
+  "staleness": {
+    "state": "unknown",
+    "last_checked_at": null,
+    "reasons": [
+      "Synthetic fixture; no real environment or analysis ran."
+    ],
+    "basis_identity": "synthetic-package-test"
+  },
+  "imported_ids": []
+}

@@ -1,0 +1,19 @@
+interface:
+  display_name: Novelty & Falsification Gate
+  short_description: Checks originality, prior art, and falsifiability before confident
+    claims.
+  category: productivity
+  tags:
+  - research
+  - review
+  - science
+  - architecture
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

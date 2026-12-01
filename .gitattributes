@@ -1,0 +1,7 @@
+# Preserve every original snapshot byte, including existing line endings.
+framework/** -text
+# The repository wrapper uses consistent LF text.
+*.md text eol=lf
+.gitattributes text eol=lf
+# Last match wins: override wrapper patterns for the preserved subtree.
+framework/** -text

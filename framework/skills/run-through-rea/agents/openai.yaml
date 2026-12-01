@@ -1,0 +1,10 @@
+interface:
+  display_name: Run Through REA
+  short_description: Inspect approved software through the analysis worker REA and report evidence.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  allow_implicit_invocation: true

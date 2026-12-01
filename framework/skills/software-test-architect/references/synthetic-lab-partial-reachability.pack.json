@@ -1,0 +1,155 @@
+{
+  "pack_version": "1.0.0",
+  "pack_id": "SYN-LAB-REACHABILITY",
+  "execution_state": "synthetic-example",
+  "purpose": "Test service usability, not only node reachability",
+  "hypothesis": "Control-plane ping guarantees application endpoint is reachable (a falsifiable, often false hypothesis)",
+  "target": {
+    "target_id": "synthetic-remote.example.invalid",
+    "artifact_or_build_sha256": null,
+    "environment_fingerprint": null,
+    "platform": "Rocky Linux (synthetic only; not verified)",
+    "owner_authorization_ref": null
+  },
+  "preconditions": [
+    {
+      "check": "Verify exact target and authorization before any real execution",
+      "required_state": "resolved, approved",
+      "observed_state": null
+    },
+    {
+      "check": "Verify worker isolation, budget enforcement, tool presence",
+      "required_state": "observed available and enforced",
+      "observed_state": null
+    }
+  ],
+  "toolchain": [
+    {
+      "name": "fictional-example-checker",
+      "required_version": "1.x (synthetic)",
+      "observed_version": null,
+      "availability": "unknown"
+    }
+  ],
+  "budget": {
+    "wall_timeout_sec": 60,
+    "memory_limit_mib": 256,
+    "cpu_limit_cores": 1,
+    "scratch_limit_mib": 128,
+    "max_output_mib": 4,
+    "max_parallel_jobs": 1
+  },
+  "cancellation": {
+    "requested_mechanism": "Request worker cancel and terminate owned process group",
+    "grace_period_sec": 5,
+    "escalation": "Terminate remaining owned descendants and mark cleanup unverified if impossible",
+    "checkpoint_policy": "Retain only atomically completed records with source digests",
+    "partial_output_policy": "Mark partial; hash and segregate recovered chunks, never declare complete"
+  },
+  "steps": [
+    {
+      "step_id": "preflight",
+      "phase": "preflight",
+      "state_effect": "read-only",
+      "command_argv": [
+        "example.invalid/checker",
+        "--version"
+      ],
+      "query_ref": null,
+      "expected_exit_codes": [
+        0
+      ],
+      "expected_observation": "Installed supported version; else BLOCKED",
+      "timeout_sec": 5,
+      "max_output_bytes": 4096,
+      "evidence_ids": [
+        "E-PRE"
+      ],
+      "authorization_ref": null
+    },
+    {
+      "step_id": "probe",
+      "phase": "experiment",
+      "state_effect": "read-only",
+      "command_argv": [
+        "example.invalid/checker",
+        "--control-and-app",
+        "synthetic-remote.example.invalid"
+      ],
+      "query_ref": null,
+      "expected_exit_codes": [
+        0,
+        2
+      ],
+      "expected_observation": "Structured bounded observation; 2 means unknown or partial, never PASS",
+      "timeout_sec": 50,
+      "max_output_bytes": 65536,
+      "evidence_ids": [
+        "E-PROBE"
+      ],
+      "authorization_ref": null
+    }
+  ],
+  "evidence_plan": [
+    {
+      "evidence_id": "E-PRE",
+      "collection_point": "preflight",
+      "storage_ref": "synthetic://preflight.json",
+      "proves": "Tool identity if actually run",
+      "cannot_prove": "Application result",
+      "original_or_derived": "derived"
+    },
+    {
+      "evidence_id": "E-PROBE",
+      "collection_point": "probe",
+      "storage_ref": "synthetic://probe.json",
+      "proves": "Bounded probe status if actually run",
+      "cannot_prove": "Root cause or service usability alone",
+      "original_or_derived": "derived"
+    }
+  ],
+  "cleanup_rollback": {
+    "cleanup_steps": [
+      "Only remove generated bounded scratch in an approved real run"
+    ],
+    "rollback_steps": [],
+    "when_not_applicable": "Read-only synthetic examples; no target mutation",
+    "restoration_proof": null
+  },
+  "acceptance": {
+    "pass_if": "All required observations actually present, identity/permissions verified, no contradictory evidence",
+    "fail_if": "Observation falsifies hypothesis under valid controls",
+    "inconclusive_if": "Any critical telemetry missing, source unreachable, or attempt interrupted",
+    "falsifies_hypothesis_if": "Required observation directly contradicts the test hypothesis"
+  },
+  "result": {
+    "attempt_id": "SYNTHETIC-ATTEMPT-2",
+    "started_at": "2026-01-15T15:02:00Z",
+    "ended_at": "2026-01-15T15:02:03Z",
+    "status": "inconclusive",
+    "step_results": [
+      {
+        "step_id": "preflight",
+        "observed_exit_code": 0,
+        "outcome": "pass",
+        "result_ref": "synthetic://preflight.json"
+      },
+      {
+        "step_id": "probe",
+        "observed_exit_code": 2,
+        "outcome": "blocked",
+        "result_ref": "synthetic://probe.json"
+      }
+    ],
+    "observations": [
+      "SYNTHETIC: control plane replies; app port times out; firewall/identity condition not isolated"
+    ],
+    "missing_coverage": [
+      "Target identity confirmation",
+      "Application service/health check",
+      "Network path/ACL proof"
+    ],
+    "cleanup_verified": null,
+    "evidence_record_ref": null
+  }
+}

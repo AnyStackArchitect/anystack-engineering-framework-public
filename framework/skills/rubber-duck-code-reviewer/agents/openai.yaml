@@ -1,0 +1,13 @@
+interface:
+  display_name: Rubber Duck Code Reviewer
+  short_description: Skeptical development-time code review and correction with assumptions
+    and break cases; not the final release gate.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

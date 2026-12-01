@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "SYN-REA-003",
+  "case_id": "SYN-CASE-REA",
+  "status": "not-run",
+  "target": {
+    "identity_kind": "artifact",
+    "id": "synthetic-elf",
+    "version": null,
+    "commit_sha": null,
+    "tree_sha": null,
+    "artifact_sha256": null,
+    "environment_fingerprint": null
+  },
+  "collection": {
+    "collected_at": "2026-01-15T16:00:00Z",
+    "clock_basis": "utc-verified",
+    "source_timezone": null,
+    "clock_skew_ms": null,
+    "clock_uncertainty_ms": null,
+    "clock_notes": "Synthetic example. Source log clock is 5s fast versus reference."
+  },
+  "tool": {
+    "name": "synthetic-fixture-author",
+    "version": null,
+    "availability": "not-checked",
+    "runtime_platform": null
+  },
+  "invocation": {
+    "command_query_ref": null,
+    "parameters_sha256": null,
+    "execution_class": "not-run",
+    "authorization_ref": null
+  },
+  "source_artifacts": [
+    {
+      "artifact_id": "SRC-REA-01",
+      "kind": "binary",
+      "display_name": "synthetic-old-build.txt",
+      "sha256": "ec68f4580d194892abdeb9641074070db7057937c84a1bcf2e33e2034d4f8d85",
+      "size_bytes": 23,
+      "provenance_ref": "fixtures/synthetic-old-build.txt",
+      "capture_location": null
+    }
+  ],
+  "derived_artifacts": [],
+  "observations": [
+    {
+      "observation_id": "OBS-REA-01",
+      "summary": "Illustrative static string reference only; not an actual REA tool result",
+      "observed_time_raw": null,
+      "observed_time_utc": null,
+      "time_uncertainty_ms": null,
+      "source_locations": [
+        {
+          "artifact_id": "SRC-REA-01",
+          "locator_kind": "evidence-id",
+          "locator": "REA-EVID-SYNTHETIC-7"
+        }
+      ],
+      "contradicts_observation_ids": []
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-REA-01",
+      "statement": "No real REA analysis performed",
+      "classification": "not-established",
+      "confidence": "high",
+      "supporting_observation_ids": [
+        "OBS-REA-01"
+      ],
+      "contradicting_observation_ids": [],
+      "next_test": "Check actual MCP connection, target hash and returned evidence before claiming any REA result",
+      "causal_basis_ref": null
+    }
+  ],
+  "coverage_gaps": [],
+  "redaction": {
+    "status": "not-applicable",
+    "sensitive_source_retained_locally": false,
+    "outbound_sensitive_content_removed": true,
+    "notes": "Entire record and artifacts generated synthetically; no real customer data."
+  },
+  "staleness": {
+    "state": "unknown",
+    "last_checked_at": null,
+    "reasons": [
+      "Synthetic fixture; no real environment or analysis ran."
+    ],
+    "basis_identity": "synthetic-package-test"
+  },
+  "imported_ids": [
+    {
+      "system": "rea-analysis/synthetic-session",
+      "kind": "evidence",
+      "original_id": "REA-EVID-SYNTHETIC-7",
+      "local_id": "OBS-REA-01"
+    }
+  ]
+}

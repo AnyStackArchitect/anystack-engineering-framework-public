@@ -1,0 +1,13 @@
+interface:
+  display_name: Software Release Publisher
+  short_description: Tag, package, document, publish, and verify an independently
+    CLEAN software candidate without refactoring product code.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

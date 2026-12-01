@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eng-box:engineering-evidence:1.0.0",
+  "title": "Engineering Evidence Exchange Record v1.0.0",
+  "description": "Interchange envelope only. Does not supersede project-native build, REA, lab, or incident records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "case_id", "status", "target", "collection", "tool", "invocation", "source_artifacts", "derived_artifacts", "observations", "claims", "coverage_gaps", "redaction", "staleness", "imported_ids"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "run_id": {"$ref": "#/$defs/id"},
+    "case_id": {"$ref": "#/$defs/id"},
+    "status": {"enum": ["not-run", "blocked", "partial", "completed", "failed"]},
+    "target": {
+      "type": "object", "additionalProperties": false,
+      "required": ["identity_kind", "id", "version", "commit_sha", "tree_sha", "artifact_sha256", "environment_fingerprint"],
+      "properties": {
+        "identity_kind": {"enum": ["artifact", "build", "environment", "service", "unknown"]},
+        "id": {"$ref": "#/$defs/id"},
+        "version": {"type": ["string", "null"]},
+        "commit_sha": {"type": ["string", "null"]},
+        "tree_sha": {"type": ["string", "null"]},
+        "artifact_sha256": {"$ref": "#/$defs/nullable_hash"},
+        "environment_fingerprint": {"type": ["string", "null"]}
+      }
+    },
+    "collection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["collected_at", "clock_basis", "source_timezone", "clock_skew_ms", "clock_uncertainty_ms", "clock_notes"],
+      "properties": {
+        "collected_at": {"type": "string", "format": "date-time"},
+        "clock_basis": {"enum": ["utc-verified", "utc-assumed", "device-local", "unknown"]},
+        "source_timezone": {"type": ["string", "null"], "description": "IANA zone, explicit numeric offset, or null when not established"},
+        "clock_skew_ms": {"type": ["integer", "null"], "description": "Estimated amount added to source clock to align with reference clock"},
+        "clock_uncertainty_ms": {"type": ["integer", "null"], "minimum": 0},
+        "clock_notes": {"type": "string"}
+      }
+    },
+    "tool": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "version", "availability", "runtime_platform"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": ["string", "null"]},
+        "availability": {"enum": ["available", "unavailable", "permission-denied", "not-checked"]},
+        "runtime_platform": {"type": ["string", "null"]}
+      }
+    },
+    "invocation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["command_query_ref", "parameters_sha256", "execution_class", "authorization_ref"],
+      "properties": {
+        "command_query_ref": {"type": ["string", "null"], "description": "Pointer to separately retained sanitized command/query, not raw credential-bearing argv"},
+        "parameters_sha256": {"$ref": "#/$defs/nullable_hash"},
+        "execution_class": {"enum": ["not-run", "read-only", "state-changing-authorized"]},
+        "authorization_ref": {"type": ["string", "null"]}
+      },
+      "allOf": [{"if": {"properties": {"execution_class": {"const": "state-changing-authorized"}}}, "then": {"properties": {"authorization_ref": {"type": "string", "minLength": 1}}}}]
+    },
+    "source_artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifact"}},
+    "derived_artifacts": {"type": "array", "items": {"$ref": "#/$defs/derived_artifact"}},
+    "observations": {"type": "array", "items": {"$ref": "#/$defs/observation"}},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "coverage_gaps": {"type": "array", "items": {"$ref": "#/$defs/gap"}},
+    "redaction": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "sensitive_source_retained_locally", "outbound_sensitive_content_removed", "notes"],
+      "properties": {
+        "status": {"enum": ["not-performed", "partial", "complete", "not-applicable"]},
+        "sensitive_source_retained_locally": {"type": "boolean"},
+        "outbound_sensitive_content_removed": {"type": "boolean"},
+        "notes": {"type": "string"}
+      }
+    },
+    "staleness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["state", "last_checked_at", "reasons", "basis_identity"],
+      "properties": {
+        "state": {"enum": ["current", "stale", "unknown"]},
+        "last_checked_at": {"type": ["string", "null"], "format": "date-time"},
+        "reasons": {"type": "array", "items": {"type": "string"}},
+        "basis_identity": {"type": "string", "minLength": 1}
+      }
+    },
+    "imported_ids": {
+      "type": "array", "description": "Preserve external original IDs unchanged; map in a separate namespace, never rewrite old records.",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["system", "kind", "original_id", "local_id"],
+        "properties": {
+          "system": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["run", "evidence", "claim", "defect", "test", "case"]},
+          "original_id": {"$ref": "#/$defs/id"},
+          "local_id": {"$ref": "#/$defs/id"}
+        }
+      }
+    },
+    "extensions": {"type": "object", "description": "Non-breaking namespaced owner-specific fields; ignored by readers that do not support them."}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 256},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullable_hash": {"anyOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]},
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["artifact_id", "kind", "display_name", "sha256", "size_bytes", "provenance_ref", "capture_location"],
+      "properties": {
+        "artifact_id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["log", "pcap", "pcapng", "binary", "archive", "configuration", "report", "other"]},
+        "display_name": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/hash"},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "provenance_ref": {"type": ["string", "null"]},
+        "capture_location": {"type": ["string", "null"], "description": "Interface, host, mirror port or application logger; unknown must be explicit"}
+      }
+    },
+    "derived_artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["artifact_id", "sha256", "kind", "derived_from_artifact_ids", "storage_ref"],
+      "properties": {
+        "artifact_id": {"$ref": "#/$defs/id"},
+        "sha256": {"$ref": "#/$defs/hash"},
+        "kind": {"type": "string", "minLength": 1},
+        "derived_from_artifact_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 1},
+        "storage_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "location": {
+      "type": "object", "additionalProperties": false,
+      "required": ["artifact_id", "locator_kind", "locator"],
+      "properties": {
+        "artifact_id": {"$ref": "#/$defs/id"},
+        "locator_kind": {"enum": ["line", "byte-range", "packet", "flow", "session", "symbol-offset", "evidence-id", "record-key", "other"]},
+        "locator": {"type": "string", "minLength": 1, "maxLength": 1024}
+      }
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["observation_id", "summary", "observed_time_raw", "observed_time_utc", "time_uncertainty_ms", "source_locations", "contradicts_observation_ids"],
+      "properties": {
+        "observation_id": {"$ref": "#/$defs/id"},
+        "summary": {"type": "string", "minLength": 1},
+        "observed_time_raw": {"type": ["string", "null"]},
+        "observed_time_utc": {"type": ["string", "null"], "format": "date-time"},
+        "time_uncertainty_ms": {"type": ["integer", "null"], "minimum": 0},
+        "source_locations": {"type": "array", "items": {"$ref": "#/$defs/location"}, "minItems": 1},
+        "contradicts_observation_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["claim_id", "statement", "classification", "confidence", "supporting_observation_ids", "contradicting_observation_ids", "next_test", "causal_basis_ref"],
+      "properties": {
+        "claim_id": {"$ref": "#/$defs/id"},
+        "statement": {"type": "string", "minLength": 1},
+        "classification": {"enum": ["direct-observation", "correlation", "hypothesis", "demonstrated-cause", "not-established"]},
+        "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+        "supporting_observation_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "contradicting_observation_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "next_test": {"type": ["string", "null"]},
+        "causal_basis_ref": {"type": ["string", "null"]}
+      },
+      "allOf": [{"if": {"properties": {"classification": {"const": "demonstrated-cause"}}}, "then": {"properties": {"causal_basis_ref": {"type": "string", "minLength": 1}}}}]
+    },
+    "gap": {
+      "type": "object", "additionalProperties": false,
+      "required": ["gap_id", "description", "impact", "next_test"],
+      "properties": {
+        "gap_id": {"$ref": "#/$defs/id"},
+        "description": {"type": "string", "minLength": 1},
+        "impact": {"type": "string", "minLength": 1},
+        "next_test": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

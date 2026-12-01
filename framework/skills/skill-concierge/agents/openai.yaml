@@ -1,0 +1,12 @@
+interface:
+  display_name: WTF Handles This?
+  short_description: Routes work to the right skill and spots capability gaps.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

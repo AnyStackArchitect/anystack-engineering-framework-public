@@ -1,0 +1,15 @@
+interface:
+  display_name: Technical Example Verifier
+  short_description: Verify every command, config, and copyable technical example
+    before publication.
+  icon: code
+  primary_color: '#1F4B7A'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

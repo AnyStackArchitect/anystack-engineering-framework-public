@@ -1,0 +1,13 @@
+interface:
+  display_name: Software Release Gatekeeper
+  short_description: Independently prove a release candidate clean with a no-fix final
+    pass.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
